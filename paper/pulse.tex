@@ -1,0 +1,67 @@
+\section{The resistance giving the largest work}\label{sec:pulse}
+
+\subsection{What the absence of a restoring stress implies}
+
+First consider $K=0$. The real part of $U$ decreases strictly with $D$ at every positive frequency and wavenumber. A positive neutral resistance exists precisely if $\avx{1/(a+\mu x)}>1/2$, and it is unique. In particular $a=2$ precludes a positive neutral resistance in this limit. Introduce
+\begin{equation}
+ F(t)=\avx{(1+t^2x^2)^{-1}},\qquad g(t)=F(t)+tF'(t),\qquad
+ F(t_n)=1/2,\qquad g(t_*)=0.
+ \label{eq:base}
+\end{equation}
+In this section $g$ denotes the real single-frequency slope at $\zeta=0$. Write $F_*=F(t_*)$, $r_*=t_*/t_n$ and $C_*=2r_* F_*$. Appendix~\ref{app:base} proves the following three comparisons for the same prescribed flux at all resistances,
+\begin{equation}
+ \boxed{\quad
+ J(\ds)\le 2F_*/a-1,\qquad
+ \ds/\dn\ge r_*,\qquad
+ R_{\rm n}\le C_*^{-1}.\quad}
+ \label{eq:three}
+\end{equation}
+The last two require a positive neutral point. They concern every positive stationary point for the resistance comparison and the global supremum for the work comparison. Numerically $2F_*-1\simeq-0.46383$, $r_*\simeq2.07661$ and $C_*^{-1}\simeq0.89814$. The three limits are sharp as $a=1$, $\mu=0$ and the temporal spectrum concentrates in one band and its reflection. The constraint comes from the spatial spectrum. A single wavenumber at a single frequency with $a=1$ and $\mu=0$ would give simultaneous neutrality and maximum work at $tx=1$.
+
+\subsection{An exact crossing for one expansion and collapse}
+
+A restoring stress changes all three conclusions. To show the size of the change without using a long wave train, let $a=1$, $\mu=0$, choose $T>0$ and prescribe $Q(s)=Q_0 q(s/T)$, $Q_0>0$, with
+\begin{equation}
+ q(\tau)=
+ \begin{cases}
+ \cos\tau-\cos3\tau,&0<\tau<\pi,\\
+ 0,&\text{otherwise}.
+ \end{cases}
+ \qquad d=\frac{DT}{2\rho h},\qquad
+ \epsilon=\frac{KT^2}{2\rho h},\qquad w=T\mathcal W=dB .
+ \label{eq:pulse}
+\end{equation}
+During the event the volume increment is $(4Q_0T/3)\sin^3\tau$. The flux is continuously differentiable, changes sign once and has zero integral. An arbitrary positive initial volume is allowed. This kinematic example prescribes the history independently of the wall. The normalised frequency density on $\Omega=|\omega|T>0$ and its mean are
+\begin{equation}
+ \frac{\dd\nu_{\rm abs}}{\dd\Omega}
+ =\left[\frac{16\Omega\cos(\pi\Omega/2)}
+ {\pi(\Omega^2-1)(\Omega^2-9)}\right]^2,\qquad
+ \bar\omega T\simeq2.077737 ,\label{eq:pulseSpectrum}
+\end{equation}
+with the removable limits understood.
+
+\begin{figure}
+ \centering\includegraphics[width=\textwidth]{Fig2.pdf}
+ \caption{A closed pulse with one flux reversal, \eqref{eq:pulse}. (a) Impulse and (b) work. Squares denote neutrality and filled circles the work peaks. (c) Neutral and peak resistances. The filled mark locates the crossing and the open circle denotes a limiting peak. (d) Two work ratios at neutrality and the fraction of total neutral work dissipated after the pulse. Dotted vertical lines locate the crossing and the first loss of a positive maximiser. Curves between the certified neighbourhoods are numerical continuations.\AIplot}
+ \label{fig:pulse}
+\end{figure}
+
+There exists a stiffness $\epsilon_\times$ for which the positive neutral resistance is unique and is also the unique global maximiser over $d>0$. In particular,
+\begin{align}
+ 1.551333086&<\epsilon_\times<1.551333096,\qquad
+ 0.715741<d_{\rm n}=d_{\rm pk}<0.715743,\notag\\
+ &\hspace{12mm} J(d_{\rm pk})=0,\qquad R_{\rm n}=1 .
+ \label{eq:cross}
+\end{align}
+Here and below the argument $d$ denotes evaluation at the associated dimensional resistance. The equality is an existence result. We do not claim uniqueness of the stiffness. For this pulse the calculated $R_{\rm n}$ rises from $0.85406$ at zero stiffness to $0.85554$ at $\epsilon=0.01$ and $0.97091$ at $\epsilon=1$. At the crossing $w\simeq0.93828$ and $\mathcal E\simeq0.45159$. Matching the maximum for this pulse leaves substantial room below the spectral bound derived in \S\ref{sec:joint}.
+
+On further stiffening, the peak moves to the side of outward impulse (figure~\ref{fig:pulse}). For the first loss of a positive maximum at $1.79076250<\epsilon_c<1.79076265$, we obtain
+\begin{equation}
+ d_{\rm pk}\sim c(\epsilon_c-\epsilon),\qquad
+ 6.3<c<6.6,\qquad
+ 0.59004<\lim_{\epsilon\uparrow\epsilon_c}J(d_{\rm pk})<0.59008 .
+ \label{eq:end}
+\end{equation}
+The unique neutral resistance remains between $0.57$ and $0.59$ in this small stiffness interval. At and immediately above $\epsilon_c$ the supremum occurs only as a right limit at zero damping. Thus even within single closed events with unique positive peaks and neutral points the best uniform lower bound on $\dpk/\dn$ is zero. By varying $T$ in \eqref{eq:pulse}, the example applies to any fixed $K>0$ at given $\rho,h$ when the time scale is free. Small dimensional stiffness alone cannot ensure \eqref{eq:three}.
+
+Appendix~\ref{app:singlecoincidence} proves \eqref{eq:cross} and \eqref{eq:end} by reducing the temporal integrals to elementary functions. The proof encloses the spatial integrals with directed rounding and explicit quadrature remainders. It excludes competing peaks on the entire positive resistance axis and brackets a change of order of the two resistances. Near $\epsilon_c$ it also bounds the one-sided derivatives at zero. The figure curves use Gaussian quadrature in $x$ and scalar optimisation. A time-domain check using an independent convolution of the oscillator response with $q'$ gives $|J|<10^{-8}$ and $w=0.93828337$ at $\epsilon=1.5513330913$, $d=0.7157417940$. The last calculation checks the normalisation and includes the energy still stored at $\tau=\pi$. The interval proof is needed to distinguish an exact crossing from a small but non-zero difference between the neutral and optimal resistances.

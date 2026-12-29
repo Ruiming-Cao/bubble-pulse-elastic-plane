@@ -1,0 +1,31 @@
+\subsection{Loss of the positive work maximum}\label{app:terminalpeak}
+
+The same pulse also shows that there is no strictly positive universal lower bound on the ratio of the peak resistance to the neutral resistance, even among histories with one reversal and with both resistances unique. There exists
+\begin{equation}
+ 1.79076250<\epsilon_c<1.79076265
+\end{equation}
+such that, as $\epsilon\uparrow\epsilon_c$, the peak resistance satisfies
+\begin{equation}
+ d_{\rm pk}\sim c(\epsilon_c-\epsilon),\qquad
+ 6.3<c<6.6,\qquad
+ 0.59004<\lim_{\epsilon\uparrow\epsilon_c}J(d_{\rm pk})<0.59008 .
+\end{equation}
+Throughout the displayed stiffness interval the neutral resistance stays between $0.57$ and $0.59$. At and just above $\epsilon_c$ there is no positive global maximiser. The supremum is approached as $d\downarrow0$. The wall then takes increasingly long to dissipate the energy retained after the source stops. We write $w(0+,\epsilon)$ for this limit. At exactly zero resistance there is no heat production.
+
+For the proof use (\ref{eq:scorr}) to extend $w$ continuously to $d=0$ from the right, retaining the limit of the product $d x B_x$. On a finite time interval the oscillator kernel is smooth through $d=0$. For $i,j\ge0$ the Laplace transform of $\partial_d^i\partial_\epsilon^j K_x$ is $(-x)^{i+j}(i+j)!\,\widehat K_x^{\,i+j+1}/s_{\rm L}^j$, with the hat here denoting the Laplace transform. Convolution of bounded kernels followed by spatial integration gives, up to the endpoint,
+\begin{equation}
+ \left|\partial_d^i\partial_\epsilon^j w\right|
+ \le \frac{5[(i+j)!]^2\pi^{i+2j+1}}{(i+2j+1)!}.
+\end{equation}
+In particular the bounds on $|w_{ddd}|$, $|w_{dddd}|$, $|w_{dd\epsilon}|$ and $|w_{d\epsilon\epsilon}|$ are $733$, $7400$, $462$ and $243$, respectively.
+
+Put $g_{\rm end}(\epsilon)=w_d(0+,\epsilon)$. The following strict comparisons are verified below. Throughout the stiffness interval, $1.03125<w(0+,\epsilon)<1.03127$ and $0.79502<A(0+,\epsilon)<0.79504$. On $0\le d\le0.1$, $A>1/2$ and $w_{dd}<-0.02$, with $-0.122<w_{dd}(0+,\epsilon)<-0.120$. For $d\ge0.1$ we have $w<1.031$. At the lower stiffness endpoint $g_{\rm end}>5\times10^{-8}$ and at the upper endpoint $g_{\rm end}<-5\times10^{-8}$, with $-0.79<g_{\rm end}'<-0.77$ throughout. Consequently $g_{\rm end}$ vanishes exactly once in this interval. For $\epsilon<\epsilon_c$ in the interval the unique global maximiser lies strictly between zero and $0.1$. Concavity gives $d_{\rm pk}\le g_{\rm end}(\epsilon)/0.02$. Expansion of $w_d$ up to the endpoint then gives $c=g_{\rm end}'(\epsilon_c)/w_{dd}(0+,\epsilon_c)$ and the stated limits. For $\epsilon\ge\epsilon_c$ in the interval, the slope is strictly negative throughout $0<d\le0.1$.
+
+For reproducibility, \texttt{terminal\_peak.py} uses the same spatial integration as above, with 37 accepted interpolation intervals for $0.1\le d\le128$. The quadrature estimates remain valid down to $d>0$ and up to $\epsilon=1.8$, replacing 3000 by $10^4$ in the kernel bound, still giving an integrand bound below $10^7$. At the midpoint stiffness $\bar\epsilon=1.790762575$, apply (\ref{eq:slip}) with $|\epsilon-\bar\epsilon|\le7.5\times10^{-8}$. With $h=10^{-7}$ use the values at $d=h$ for the endpoint limits, again using (\ref{eq:slip}). At each stiffness endpoint enclose $g_{\rm end}$ by
+\begin{equation}
+ \frac{-5w(h)+8w(2h)-3w(3h)}{2h}
+ \quad\hbox{with error at most}\quad 733(150/12)h^2 .
+\end{equation}
+The secant between these values bounds $g_{\rm end}'$ with additional error $243(1.5\times10^{-7})$.
+
+At $d=0,0.01,\ldots,0.10$ enclose $w_{dd}$ by the centred second difference with step $2h$ and error $7400(2h)^2/12$ at $\bar\epsilon$. For the node zero shift the difference centre to $4h$ and allow an additional $733(4h)$. Add $462|\epsilon-\bar\epsilon|$ for stiffness and $7400(0.01)^2/8$ for interpolation between nodes. For $A$ use the same nodes and (\ref{eq:slip}). Above $0.1$ use the logarithmic interpolation and large-$d$ estimates from the preceding proof, now with $|A_{ll}|\le\sqrt{1.031/d}$. They give $A>1/2$ below $0.57$ and $A<1/2$ above $0.59$. Between these values the decrease of $A$ exceeds $0.006$, the logarithmic length is below $0.036$ and $|A_{ll}|<1.4$. Thus $A_l<0$ there and the neutral root is unique.

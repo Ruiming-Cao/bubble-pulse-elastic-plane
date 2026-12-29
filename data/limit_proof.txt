@@ -1,0 +1,4 @@
+High-stiffness profile: one non-degenerate global maximum.
+Reciprocal ratio in (2.84076580154987661218, 2.84076580154987661219)
+d/epsilon limit in (0.35201775502028921, 0.35201775502028922)
+epsilon*w_peak/log(epsilon) limit in (6.44986629381656, 6.44986629381657)

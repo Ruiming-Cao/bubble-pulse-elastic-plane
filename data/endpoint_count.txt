@@ -1,0 +1,3 @@
+2F-1 changes sign only in panel 370. Endpoint neutrality in (2.510815552703,2.510815552704).
+L has two sign changes, in panels 307 and 673 of 1025 (zero-based).
+Positive tail proved for t >= 6. See appendix B for the Laplace argument.

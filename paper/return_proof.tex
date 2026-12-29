@@ -1,0 +1,74 @@
+\subsection{Return of a positive global maximum}\label{app:return}
+
+Consider the same pulse. Put $\epsilon_b=69.505008632795$ and
+$\Delta_b=10^{-11}$. There is precisely one zero $\epsilon_r$ of
+$g_{\rm end}(\epsilon)=w_d(0+,\epsilon)$ in
+$|\epsilon-\epsilon_b|\le\Delta_b$. Within this interval the
+supremum occurs only at the right limit for $\epsilon\le\epsilon_r$.
+For $\epsilon>\epsilon_r$ there is a unique positive global maximum, with
+\begin{equation}
+ d_{\rm pk}\sim c_r(\epsilon-\epsilon_r)
+ \quad(\epsilon\downarrow\epsilon_r),\qquad
+ 0.09528<c_r<0.09533 .
+ \label{eq:returnpeak}
+\end{equation}
+The local argument fixes the direction and slope of the returning branch.
+Sections~\ref{app:count} and \ref{app:gap} below give the global comparison.
+
+The interval tests below give $0.53100985<w(0+,\epsilon)<0.53100986$,
+$w_{dd}<-0.0005$ on $0\le d\le1/8$ and $w<0.53100985$ for $d\ge1/8$.
+At the stiffness endpoints $g_{\rm end}$ has signs $-,+$, with
+$|g_{\rm end}|<2\times10^{-15}$ there. Throughout the interval
+\begin{equation}
+ 0.00012252<g_{\rm end}'<0.00012255,\qquad
+ -0.00128575<w_{dd}(0+,\epsilon)<-0.00128571 .
+\end{equation}
+Strict concavity gives the claimed alternatives and excludes any jump to
+a competing global peak. Expansion of $w_d$ gives
+$c_r=-g_{\rm end}'(\epsilon_r)/w_{dd}(0+,\epsilon_r)$.
+
+We detail the checks in \texttt{return\_proof.py}. For $0\le d\le128$ use
+the same integer quadrature directly on $\ee^{-x}d x B_x$. For conjugate
+roots, with $\alpha=t+\ii u$, the factor $d x B_x$ is
+$\Im[\alpha^2 Y(\alpha)]/u$, including its right limit at $t=0$.
+The phase argument is divided by $512$ before nine squarings.
+The first panel $[0,1/128]$ is followed by panels whose right endpoint
+is $4/3$ times the left endpoint, stopping at $64$.
+Use a complex radius equal to the panel length. Except on the first
+panel this is at most $x/3$. Then $|\Im\sqrt{\zeta}|\le\sqrt{x}/6$,
+since $|\zeta-x|^2=(|\zeta|-x)^2+4x(\Im\sqrt{\zeta})^2$.
+The growth exponent including the weight is at most
+$-2x/3+\pi\sqrt{70x}/6<8$. On the first panel it is at most
+$1/128+\pi(1+\sqrt{140/128})<8$. Thus $10^5$ bounds the
+analytic integrand. The quadrature and tail error together are below
+$64(10^5)/(57\binom{56}{28}^2)+16\ee^{-64}<10^{-26}$.
+This allowance is applied before interpolation.
+
+On an interval of length $b$ use the equispaced polynomial interpolant
+of degree $m$, expressed in the Bernstein basis on the unit interval.
+Each range is enclosed by the extreme coefficients. Differentiation
+takes successive coefficient differences times the current degree
+divided by $b$. With $N=m+1$, the error of derivative $j<N$ is bounded by
+\begin{equation}
+ \frac{5\pi^{N+1}N!}{N+1}\frac{b^{N-j}}{(N-j)!}.
+\end{equation}
+Indeed the error of derivative $j$ has at least $N-j$ zeros by Rolle's
+theorem. Interpolation at these zeros and the time-kernel bound on
+$|\partial_d^N w|$ give the result. At both stiffness endpoints take
+$m=10$ on $[0,10^{-3}]$ to enclose the first two derivatives at zero.
+The stiffness secant of $g_{\rm end}$ has error at most $243(2\Delta_b)$.
+For $w_{dd}(0+,\epsilon)$ at the left endpoint allow $462(2\Delta_b)$.
+For concavity over $[0,1/8]$ take $m=22$ at $\epsilon_b$ and allow
+$462\Delta_b$.
+
+Finally on each $[a,2a]$, $a=2^j$, $-3\le j\le6$, use
+$m=\max(6,8-j)$ at $\epsilon_b$. If $M$ is the maximum on the panel,
+$|\partial_d^N w|\le N!M/a^N$ since each spectral kernel is a positive
+multiple of $\Re[1/(d+\ii s)]$ for a real detuning $s$.
+The interpolation error is at most $\eta M$ where
+$\eta=m!/(4m^{m+1})$. In grid units the two adjacent nodal distances
+have product at most $1/4$ and the remaining product is at most $m!$.
+Every Bernstein coefficient is below
+$(1-\eta)(0.53100985-26\Delta_b)$, so the panel is excluded even with
+the stiffness allowance. The earlier large-resistance bound covers
+$d\ge128$.

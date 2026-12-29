@@ -1,0 +1,195 @@
+\section{Non-local stiffness and the elastic half-space}\label{app:plate}
+
+For a real, frequency-independent stiffness
+$K(k)=K_0+S k+T_s k^2+B_s k^4$ with $K_0,S,T_s,B_s\ge0$,
+the separate bounds on impulse and dissipation survive.
+Here $S$ is the coefficient of the static half-space response,
+$T_s$ the in-plane tension and $B_s$ the flexural rigidity.
+At each non-zero frequency use $K_0$ in $\zeta$ and write
+\begin{align}
+ q(x)&=\frac{S k+T_s k^2+B_s k^4}{2\rho h a\omega^2}
+     =\lambda_1 x+\lambda_2 x^2+\lambda_4 x^4,\notag\\
+ s(x)&=1/x-q(x),\qquad U=\frac{1}{x[s(x)-z]} .
+ \label{eq:plateU}
+\end{align}
+Define $h_-=\min_{u>0}h_0(u)$ and $h_+=\max_{u>0}h_0(u)$.
+We prove, for $t>0$,
+\begin{equation}
+ h_-<j<h_+,\qquad
+ 0<p<\pi\max_{x>0}\frac{x\ee^{-x}}{1+x^2q'(x)}
+ \leq\frac{\pi}{\ee}.
+ \label{eq:plateBounds}
+\end{equation}
+These statements concern the two observables separately.
+The uniform constants are sharp since the class includes $S=T_s=B_s=0$.
+
+\subsection{A monotone change of wavenumber}
+
+Suppose at least one of $S,T_s,B_s$ is positive. Then $s$ decreases from $+\infty$ to $-\infty$.
+The two integrals are
+\begin{equation}
+ j=\Re\int_0^\infty\frac{\ee^{-x}}{s(x)-z}\dd x,\qquad
+ p=\int_0^\infty\frac{\ee^{-x}}{x}
+       \frac{t}{(s(x)-\zeta)^2+t^2}\dd x .
+ \label{eq:plateJP}
+\end{equation}
+Changing variable to $s$ in the second integral proves the bound on
+$p$ by the mass $\pi$ of the kernel. In particular the upper bound
+is strictly below $\pi/\ee$ at fixed frequency whenever $q$ is non-zero.
+The first integral uses the density
+$x^2\ee^{-x}/(1+x^2q'(x))$ in $s$. It is smooth, decays as $s^{-2}$
+at $+\infty$ and faster than any power at $-\infty$.
+Consequently $j$ is the Poisson average of its real principal values.
+Indeed, the Hilbert transform commutes with Poisson convolution on
+$L^2(\mathbb R)$.
+
+Let $X>0$ solve $s(X)=r$ at a real boundary point $r$. Denote the
+corresponding principal value by $j_0(r)$. For $n=1,2,4$, put
+\begin{equation}
+ y=x/X,\qquad L_n=\lambda_n X^{n+1},\qquad
+ f_n(y)=\sum_{\ell=1}^n y^\ell,\qquad
+ b_n(y)=\frac{n-f_n(y)}{1-y}.
+\end{equation}
+Here $b_1=1$, $b_2=2+y$ and $b_4=4+3y+2y^2+y^3$. With
+$v=\sum_n L_nf_n$ and $c=1+\sum_n nL_n$,
+$x[s(x)-r]=(1-y)(1+v)$. Subtraction of the pole gives
+\begin{equation}
+ c\,j_0(r)=h_0(X)+\avx{\frac{\sum_n L_n b_n}{1+v}} .
+ \label{eq:platePV}
+\end{equation}
+The correction is positive, so $j_0>h_-$ since $h_-<0$.
+For $X\geq3.6$, dropping $v$ from the denominator suffices for the
+upper bound. Indeed $\avx{b_1}=1$ and
+\begin{equation}
+ \frac{\avx{b_2}}{2}=1+\frac1X,\qquad
+ \frac{\avx{b_4}}{4}=1+\frac{3}{2X}+\frac{3}{X^2}+\frac{6}{X^3}
+ \leq 1.777<h_0(4.5).
+\end{equation}
+
+For smaller $X$ subtract $c\,h_+$ in \eqref{eq:platePV}. The
+remaining correction is the average of
+\begin{equation}
+ R=\sum_n L_n\left(\frac{b_n}{1+v}-nh_+\right)
+ \leq\max_{n=1,2,4}\frac{(\sqrt{b_n}-\sqrt{nh_+})_+^2}{f_n}
+ \leq 0.24\,\mathbf{1}_{\{y>0.65\}} .
+ \label{eq:plateR}
+\end{equation}
+The first inequality uses the weights $L_nf_n/v$ and maximises
+$v[b_n/(1+v)-nh_+]$ over $v\geq0$. For the second,
+$h_+\geq h_0(4.5)>1.78$ gives $b_n<nh_+$ if $y\leq0.65$.
+The $n=1$ term vanishes in the maximum since $b_1=1<h_+$. For $y>0.65$ use $\sqrt{f_2}\geq y$ and
+$\sqrt{f_4}\geq y^2+y/2+3/8$. The former gives the required
+inequality immediately. For the latter,
+\begin{align}
+ (\sqrt{4h_+}+\sqrt{0.24 f_4})^2-b_4
+ &\geq y^2(0.24y^2-0.76y+0.61) \notag\\
+ &\qquad +0.23y^2-1.46y+4.095>0 .
+\end{align}
+Both quadratics have negative discriminant. The extrema of $h_0$
+give $h_0(X)\leq h_0(3.1)<1.501$ for $X\leq3.1$, so
+$h_0(X)+\avx{R}<1.741$. For $3.1<X<3.6$ use
+$h_0(X)\leq h_0(3.6)<1.679$ and
+$\avx{R}\leq0.24\int_2^\infty x\ee^{-x}\dd x<0.098$.
+This proves $j_0<h_+$ throughout and hence \eqref{eq:plateBounds}.
+
+\subsection{Sharp limits for the pure half-space stiffness}\label{app:pure}
+
+Set $K_0=T_s=B_s=0$ and $S>0$. Now
+$\lambda=\lambda_1=S/(4\rho h^2a\omega^2)>0$ and $\zeta=-\mu/a\le0$.
+Define the functions
+\begin{equation}
+ R_0(X)=h_0(-X)=\avx{\frac{X}{X+x}},\quad
+ H_s(X)=\frac{h_0(X)+R_0(X)}2,\qquad
+ F_s(X)=\frac{\pi}{2}X\ee^{-X},\quad X>0.
+ \label{eq:halftrace}
+\end{equation}
+The negative root contributes $R_0$. For the full pulse the sharp bounds are
+\begin{equation}
+ \min_{X>0}H_s(X)< P <\max_{X>0}H_s(X),\qquad
+ 0<\mathcal E<\max_{X>0}F_s(X)=\frac{\pi}{2\ee}.
+ \label{eq:halfbounds}
+\end{equation}
+At fixed $\lambda$, pair the Poisson boundary points $\pm r$ for $r>0$.
+Write $s(X)=-r$ and $s(Y)=r$, so $X>Y>0$ and $\lambda XY=1$.
+At $-r$, $x[s(x)+r]=(1-x/X)(1+x/Y)$. Partial fractions for $j$
+and the density for $p$ in \eqref{eq:plateJP} give
+\begin{equation}
+ j_b(-r)=\frac{Yh_0(X)+XR_0(Y)}{X+Y},\qquad
+ p_b(-r)=\frac{\pi XY\ee^{-X}}{X+Y}.
+\end{equation}
+Interchange $X,Y$ at $r$. The arithmetic mean of the two pairs is
+\begin{equation}
+ \frac{Y}{X+Y}(H_s(X),F_s(X))+
+ \frac{X}{X+Y}(H_s(Y),F_s(Y)).
+\end{equation}
+The weight at $-r$ is at least that at $r$ since $\zeta\le0$.
+The excess at $-r$ also respects the bounds, because
+\begin{align}
+ (j_b(-r),p_b(-r))&=\frac{2Y}{X+Y}(H_s(X),F_s(X))
+          +\frac{X-Y}{X+Y}(L,0),\notag\\
+ L&=\frac{XR_0(Y)-YR_0(X)}{X-Y}
+   =\avx{\frac{XY}{(X+x)(Y+x)}}\in(0,1).
+\end{align}
+Since $[0,1]$ lies in the range of $H_s$ (see below), the mean and excess both
+satisfy the non-strict bounds. Positive damping averages non-constant traces, giving strict
+inequalities. Averaging $j$ with $\nu$ and $p$ with $|\omega|\nu/\bar\omega$
+gives \eqref{eq:halfbounds}. These different spectral weights preclude
+inferring a work bound at fixed impulse from this pairing alone.
+
+Differentiation gives $H_s'=(2/X-1)H_s+R_0$, so $H_s'(2)>0$.
+At a critical point $H_s=XR_0/(X-2)$ and $H_s''=R_0'-2H_s/X^2$.
+For $X<2$ such a point is a strict minimum since $H_s<0$ and $R_0'>0$.
+For $X>2$ set $b=X/(X+x)$. Then
+\begin{equation}
+ XR_0'/R_0=\avx{b(1-b)}/\avx b
+       \le \avx{1-b}\le 2/(X+2)<2/(X-2).
+\end{equation}
+The first two inequalities follow from non-negative variance and Jensen's
+inequality with $\avx{x}=2$. Hence $H_s''<0$ at every critical point above $2$.
+Sign changes of $H_s'$ across $(0.47535,0.47537)$ and $(4.79597,4.79599)$
+locate the unique minimum and maximum, respectively. Their values are
+approximately $-0.08125310$ and $1.25569160$. The program
+\texttt{halfspace.py} checks tighter brackets using the series of
+appendix~\ref{app:station} with the alternating series for
+$\mathrm{Ei}(-X)$ bounded by the first omitted term.
+For $\mu=0$ and $\lambda X^2=1$ the weak-damping pair is
+$(H_s(X),F_s(X))$. The windowed volume in \S\ref{sec:wave} at angular frequency
+$X\sqrt{S/(\rho a)}/(2h)$ thus approaches either impulse endpoint, or
+the work supremum for $X=1$, subject to the model qualification in
+\S\ref{sec:substrate}.
+
+\subsection{Compression and zero group velocity}
+
+Compression can merge two roots at zero group velocity, as in wave
+blocking on floating ice \citep{Barman2021}. For $a=1$ and $\omega_0>0$ set
+\begin{equation}
+ \frac{K(k)}{2\rho h\omega_0^2}
+ =\mu+\frac32+\beta-\left(\frac12+2\beta\right)x^2+\beta x^4,
+ \qquad \beta\in\{1/4,1/2\}.
+ \label{eq:compressedPlate}
+\end{equation}
+The minimum is $\mu+1-1/(16\beta)>0$, although $T_s<0$.
+At $\omega_0$, $\zeta=3/2+\beta$ and $s-\zeta$ has a double zero
+at $x=1$, with $s''(1)=\sigma=3-8\beta=\pm1$.
+This is a stationary point of the free-wave frequency
+$[K(k)/(m+\rho/k)]^{1/2}$. The polynomial $x(s-\zeta)$
+has three sign changes and opposite signs at zero and infinity,
+so the only other positive root is simple.
+
+Set $x=1+\sqrt{2t}\,w$ near the double root in \eqref{eq:plateJP}.
+Then $(s-\zeta)/t\to\sigma w^2$. In a fixed small neighbourhood
+$|s-\zeta|$ is comparable to $(x-1)^2$, giving integrable
+majorants after rescaling. The simple root contributes at most
+$O(1+|\log t|)$ to either integral. Since the integrals of
+$1/(1+w^4)$ and $w^2/(1+w^4)$ over the real line both equal
+$\pi/\sqrt{2}$, we obtain
+\begin{equation}
+ \lim_{t\downarrow0}\sqrt t\,(j,p)
+   =\frac{\pi}{\ee}(\sigma,1).
+ \label{eq:compressedLimit}
+\end{equation}
+At each positive resistance the windowed volume of \S\ref{sec:wave}
+with carrier $\omega_0$ approaches these single-frequency responses
+by spectral concentration. A stable plate can thus violate both impulse
+limits and the work bound along a sequence of narrowing spectra.
+Divergence for a fixed pulse does not follow.

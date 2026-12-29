@@ -1,0 +1,38 @@
+\section{When is a resistance-only comparison accurate?}\label{sec:leak}
+
+The negative result in \eqref{eq:cross} concerns a bound uniform over pulse time scales. More can be said for a measured spectrum. If $K\le m\omega^2$ almost everywhere under $\nu$, then $\zeta\le0$ and the entire comparison \eqref{eq:three} holds. Appendix~\ref{app:base} allows the non-negative effective mass $m-K/\omega^2$ to depend on frequency. For $K>0$ a non-trivial compactly supported pulse cannot have a perfect spectral gap around zero, by analyticity of its transform. We therefore give a quantitative estimate.
+
+Define the dimensionless quantity
+\begin{equation}
+ L(D)=\mathbb E_\nu\frac{\zeta_+}{t^2}
+     =\frac{2\rho h a}{D^2}\mathbb E_\nu(K-m\omega^2)_+ .
+ \label{eq:leak}
+\end{equation}
+For each frequency replace $\zeta$ by $\min(\zeta,0)$ and denote the resulting quantities by a tilde. In the variable $y=1/x$ the Cauchy density of $j$ has mass one, hence $|\partial_\zeta j|\le t^{-2}$. For $g$ and $p/t$, differentiate the Cauchy kernel for $H'$ and the real kernel for $p/t$ respectively. Using $f\le1/\ee$ gives
+\begin{align}
+ |\partial_\zeta g|&\le\frac2{\ee}\int_{\mathbb R}
+ (s^2+t^2)^{-3/2}\dd s=\frac4{\ee t^2},\notag\\
+ |\partial_\zeta(p/t)|&\le\frac2{\ee}\int_{\mathbb R}
+ \frac{|s|}{(s^2+t^2)^2}\dd s=\frac2{\ee t^2}.
+\end{align}
+Also for $\zeta>0$, $[(y-\zeta)^2+t^2]^{-1}$ is smaller than $(y^2+t^2)^{-1}$ only on $0<y<\zeta/2$ in the support of $f$. Thus
+\begin{equation}
+ |P-\widetilde P|\le L,\quad
+ a^2|G-\widetilde G|\le4L/\ee,\quad
+ -L/(2\ee)\le V-\widetilde V\le 2L/\ee .
+\end{equation}
+The tangent estimate \eqref{eq:jensen} and the two comparisons \eqref{eq:support1}--\eqref{eq:support2} applied to the modified spectrum give
+\begin{align}
+ a^2G(D)&\ge \gamma_*(P-F_*)-(4/\ee+\gamma_*)L,\notag\\
+ a^2G(r_*D)&\ge\kappa_1(P-1/2)-[4/(\ee r_*^2)+\kappa_1]L,\notag\\
+ r_*V(r_*D)&\ge C_*V+\kappa_2(P-1/2)-C_L L,\qquad
+ C_L=2C_*/\ee+\kappa_2+1/(2\ee r_*).
+ \label{eq:perturb}
+\end{align}
+Here $\kappa_1,\kappa_2>0$ are defined in appendix~\ref{app:base}, and unmarked quantities are evaluated at $D$. We used $L(r_*D)=L(D)/r_*^2$. At neutrality $V\ge P^2=a^2/4$ by Cauchy--Schwarz. In particular
+\begin{equation}
+ R_{\rm n}\le\left[C_*-4C_L L(\dn)/a^2\right]^{-1}
+ \quad\hbox{if the bracket exceeds one}.
+ \label{eq:smallK}
+\end{equation}
+This conservative estimate recovers the sharp constant as $L\to0$. For the pulse in \eqref{eq:pulse}, $L=\epsilon/d^2$. At $\epsilon=0.01$ the neutral $L$ is about $0.00691$ and \eqref{eq:smallK} gives $R_{\rm n}<0.931$. At the crossing $L$ is about $3.03$ and the estimate imposes no restriction. It does not predict a discontinuity at vanishing stiffness for a pulse of fixed scale.

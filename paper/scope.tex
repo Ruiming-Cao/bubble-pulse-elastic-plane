@@ -1,0 +1,132 @@
+\section{Physical interpretation and tests of the approximation}\label{sec:scope}
+
+\subsection{A change of driving work}
+
+For a smooth compact pulse, multiplying \eqref{eq:osc} by the conjugate velocity and integrating in time and wavenumber gives
+\begin{equation}
+ W=\rho\int\dot Q\,\phi_{\rm ref}(h,s)\dd s=\int Qp_{\rm ref}(h,s)\dd s .
+\end{equation}
+The added mass, sheet inertia and spring terms are endpoint differences of stored energy. The image term proportional to $Q$ in the reflected potential contributes only an endpoint difference of $Q^2$. The work supplied against the reflected pressure therefore changes with $D$ even if the volume history is reproduced exactly. Neither normalisation in \eqref{eq:ratios} measures the fraction of the initial potential energy of a free cavity.
+
+Suppose the flux actually changes from $Q_n$ at neutrality to $Q_r$ at $r_*\dn$, but each flow still admits the same point-source description. The derivative of $W(D,Q_D)$ then contains a variation with respect to the flux, absent from \eqref{eq:obs}. A two-measurement estimate avoids taking this derivative. Put
+\begin{equation}
+ \|Q\|_{1/2}^2=\int_{\mathbb R}|\omega||\widehat Q|^2\frac{\dd\omega}{2\pi},\qquad
+ \eta=\frac{\|Q_r-Q_n\|_{1/2}}{\|Q_n\|_{1/2}},\qquad
+ C_n=C_*-4C_L L(\dn)/a^2 ,
+\end{equation}
+with $L$ evaluated for $Q_n$. At fixed $D$ the square root of work is an $L^2$ norm of a linear response. The triangle inequality, \eqref{eq:perturb} for $Q_n$ and \eqref{eq:separate} for the difference give, when $C_n>0$,
+\begin{equation}
+ \sqrt{\frac{W(r_*\dn,Q_r)}{W(\dn,Q_n)}}
+ \ \ge\ \sqrt{C_n}
+   -\eta\sqrt{\frac{\pi}{\ee\,\mathcal E(\dn,Q_n)}} .
+ \label{eq:feedback}
+\end{equation}
+A time shift of either history can be chosen to reduce $\eta$ since the observables are invariant under translation in time. This estimate uses measured waveform changes and tolerates radial feedback within the outer model. It does not control variation of height, higher source moments or deformation of the reference plane. In particular, solving the bubble dynamics is necessary to predict $\eta$ for an uncontrolled collapse.
+
+\subsection{Finite propagation speed}
+
+The infinite plane can intercept energy radiated at large angles. To test the near-field approximation, keep a local spring, take prescribed back pressure ($a=1$) and let the upper liquid obey the linear wave equation with sound speed $c_l$. For this test require a compact acoustic monopole and a finite second moment $\Omega_2=T^2\mathbb E_\nu\omega^2$. Put $\ell=2h/(c_l T)$, $\Omega=|\omega|T$, $\chi=\ell\Omega$ and retain the definitions of $d,\epsilon$ in \eqref{eq:pulse}. Denote the heat and reflected source impulse in the acoustic problem by $w_c=TW_c/(4h\IR)$ and $J_c=-\rho\int Q U_{{\rm ref},c}\dd s/\IR$. The source definition follows from the cross term of incident and radial velocity in the time-integrated acoustic momentum flux on a small enclosing sphere \citep[cf.][]{Wang2021}. In detail, let $\boldsymbol n$ be the outward normal on a sphere small compared with the acoustic length and the stand-off, but outside the source. In the time-integrated stress
+$\rho\boldsymbol u\boldsymbol u+[p^2/(2\rho c_l^2)-\rho|\boldsymbol u|^2/2]\boldsymbol 1$
+insert the leading radial velocity $Q\boldsymbol n/(4\pi r^2)$ and the locally uniform reflected velocity. The terms proportional to $\boldsymbol n(\boldsymbol n\boldsymbol\cdot\boldsymbol U_{\rm ref})$ cancel. The pressure cross term is $O(1/r)$ before spatial integration. The outgoing cross flux is therefore $\rho Q\boldsymbol U_{\rm ref}$ to leading order, with the opposite sign for the reaction. The incompressible plane balance alone omits radiated momentum.
+
+In the angular spectrum \citep{Delany1970,Godin2006} the vertical decay constant at $\omega>0$ becomes $\alpha_k=\sqrt{k^2-\omega^2/c_l^2+\ii0}$. On the evanescent branch $k\dd k=\alpha_k\dd\alpha_k$. Substituting $x=2h\alpha_k$ reproduces the entire incompressible answer for both observables. For the impulse, differentiation of the reflected potential at the source cancels its factor $1/\alpha_k$. On the propagating branch put $\alpha_k=\ii\omega v/c_l$, $0<v<1$. Here $v$ is a direction cosine. The local impedance $D+\ii(m\omega-K/\omega)$ gives the velocity transfer
+\begin{equation}
+ U_p=\left[1+\ell v\{d+\ii(\mu\Omega-\epsilon/\Omega)\}\right]^{-1}.
+\end{equation}
+The outgoing phase at the source is $\exp(-\ii\chi v)$. Adding the propagating branch gives
+\begin{align}
+ w_c-w&=d\,\mathbb E_\nu\left[\chi^2\int_0^1 v |U_p|^2\dd v\right],\notag\\
+ J_c-J&=\mathbb E_\nu\left[\chi^2\int_0^1 v\Re\{(2U_p-1)\ee^{-\ii\chi v}\}\dd v\right].
+ \label{eq:acoustic}
+\end{align}
+Since $|2U_p-1|\le1$ and $|U_p|\le(1+\ell vd)^{-1}$,
+\begin{equation}
+ |J_c-J|\le\ell^2\Omega_2/2,\qquad
+ 0\le w_c-w\le\Omega_2\min(d\ell^2/2,\ell/4).
+ \label{eq:sound}
+\end{equation}
+The uniform term uses $y/(1+y)^2\le1/4$. At $J_c\ge0$, \eqref{eq:freqsupport} with $u_c=u_0$ consequently gives
+\begin{equation}
+ w_c < p_0 T\bar\omega
+   +\Omega_2\left[\Lambda T\omega_c\ell^2/4+\min(d\ell^2/2,\ell/4)\right].
+\end{equation}
+The correction depends on a higher moment. A sharply truncated collapse can require a much larger bandwidth for acoustic work than for impulse in the incompressible model.
+
+\begin{table}
+ \centering
+ \small\setlength{\tabcolsep}{5pt}
+ 
+\begin{tabular}{ccccccc}
+ \toprule
+ $\ell$ & $\ell\sqrt{\Omega_2}$ & $\ell\Omega_2$ & $J_c-J$ &
+ $(w_c-w)/w_c$ & $d$ at joint root & $\epsilon$ at joint root\\
+ \midrule
+ 0     & 0     & 0    & 0       & 0       & 0.71574 & 1.55133\\
+ 0.01  & 0.022 & 0.05 & 0.00025 & 0.00019 & 0.71556 & 1.55241\\
+ 0.05  & 0.112 & 0.25 & 0.00595 & 0.00453 & 0.71185 & 1.57616\\
+ 0.10  & 0.224 & 0.50 & 0.02253 & 0.01705 & 0.70269 & 1.64128\\
+ 0.20  & 0.447 & 1.00 & 0.08003 & 0.05952 & 0.67504 & 1.85368\\
+ \bottomrule
+ \end{tabular}
+ \caption{Propagation test for the pulse \eqref{eq:pulse} with $\Omega_2=5$. Columns four and five hold $d=0.7157417940$ and $\epsilon=1.5513330913$ fixed. The last two columns retune both parameters to solve $J_c=\partial_d w_c=0$. They give numerical local maxima in resistance. All calculations use the whole plane and the full relaxation time.}
+ \label{tab:ac}
+\end{table}
+
+The exact crossing persists for all sufficiently small $\ell>0$. Indeed \eqref{eq:sound} gives uniform convergence on the full resistance axis. On any closed positive resistance interval the work perturbation and its first two $d$ derivatives and the impulse perturbation and its first derivative tend uniformly to zero for the stiffness range in \eqref{eq:cross}. This follows by differentiating $U_p$ using $\partial_d U_p=-\ell v U_p^2$. In the proof of \eqref{eq:cross} strict slope and curvature bounds isolate the neutral point and work peak. The gaps outside the isolating interval are uniform, including the right limit at zero and the large-resistance tail by the estimates in appendix~\ref{app:singlecoincidence}. These gaps and the opposite orders at the two stiffness endpoints therefore persist. Continuity in stiffness again gives a crossing. This argument provides no useful numerical threshold on $\ell$. Table~\ref{tab:ac} illustrates the displacement of the joint root at finite $\ell$ without asserting global optimality for those rows. Increasing the frequency cut-off from $\Omega=160$ to $400$, the angular quadrature order from 20 to 26 and the spatial order from 192 to 340 changed the entries by less than $10^{-6}$.
+
+At fixed stiffness there is a useful distinction between moving an individual root and retuning the pair. For bounded $d,\epsilon$ with fixed $\mu$, dominated convergence in \eqref{eq:acoustic} gives
+\begin{equation}
+ (J_c-J,\ w_c-w,\ \partial_d(w_c-w))
+ =\tfrac12\ell^2\Omega_2(1,d,1)+o(\ell^2).
+\end{equation}
+Indeed $U_p\to1$ pointwise at non-zero frequency and the divided integrands are bounded by a constant times $\Omega^2$. At fixed $\epsilon_\times$ both roots move to larger $d$ to leading order, since $J_d<0$ and $w_{dd}<0$ at the crossing. The decrease in $d$ in table~\ref{tab:ac} includes the simultaneous increase in stiffness.
+
+\subsection{The acoustic correction at high stiffness}
+
+For the pulse of \S\ref{sec:pulse} take $\mu=0$. The propagating
+part of \eqref{eq:acoustic} increases the endpoint slope by
+\begin{equation}
+ \left.\partial_d(w_c-w)\right|_{0+}
+ =\frac{1}{2\epsilon^2}\mathbb E\left[
+ \Omega^4\log(1+\ell^2\epsilon^2/\Omega^2)\right].
+ \label{eq:sonicshift}
+\end{equation}
+This follows by integrating in $v$ at $d=0$ after removing the factor
+$d$. At $\ell=1/15$ we find zeros of the corrected slope at
+$\epsilon\simeq1.80503$ and $47.24796$. These numerical zeros measure
+the sensitivity of the endpoint. The global comparison \eqref{eq:gap}
+applies to the incompressible problem.
+
+The uniform absolute estimate \eqref{eq:sound} need not give a small
+relative error at high stiffness. At $d=\lambda\epsilon$, let
+$R=(\lambda^2+\Omega^{-2})^{1/2}$, $F_\lambda=\lambda\Omega^2/R^2$
+and $L=\ell\epsilon R$. Substitution of $y=Lv$ gives
+\begin{equation}
+ \epsilon(w_c-w)=\mathbb E\left[F_\lambda
+ \int_0^L\frac{y\,\dd y}{1+2(\lambda/R)y+y^2}\right].
+\end{equation}
+The integral lies between $\log(1+L)+(1+L)^{-1}-1$ and
+$\tfrac12\log(1+L^2)$. Replacing $\log(1+L)$ by
+$\log(1+\ell\epsilon)$ costs at most $|\log R|$ inside the average.
+Writing $r=\lambda\Omega$ shows that
+$F_\lambda(1+|\log R|)\le C\Omega^3(1+|\log\Omega|)$
+uniformly, since $r\log(1+r^2)/(1+r^2)$ is bounded. Thus
+$\mathbb E F_\lambda=\mathcal A(\lambda)$ and
+\begin{equation}
+ \epsilon w_c=\mathcal A(\lambda)
+ [\log\epsilon+\log(1+\ell\epsilon)]+O(1)
+ \qquad (\epsilon\to\infty).
+ \label{eq:soniclarge}
+\end{equation}
+The remainder is uniform in $\lambda\ge0$ and $\ell\ge0$. At fixed
+$\ell>0$ the leading coefficient doubles, but every maximiser still
+satisfies $d/\epsilon\to\lambda_*$ by the isolated maximum of
+$\mathcal A$. The second logarithm comes from directions approaching
+grazing incidence. Collecting heat over an infinite plane matters
+in this limit. Taking $\ell\to0$ first removes that contribution.
+At $\ell=1/15$, $\lambda=\lambda_*$ and $\epsilon=10^6$, for example,
+direct angular integration gives $\epsilon w_c/\log\epsilon\simeq11.055$
+of which $4.507$ comes from propagation. The approach to
+$2\mathcal A(\lambda_*)\simeq12.900$ is slow.
+
+\input{experiment}

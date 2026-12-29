@@ -1,0 +1,93 @@
+\section{The comparison without positive resonant wavenumbers}\label{app:base}
+
+Here $\zeta\le0$ may vary with frequency but is fixed when changing $D$. We use $F$ and $g$ of \eqref{eq:base} with real arguments. The function $\Gamma$ defined by $\Gamma(F(t))=g(t)$ is strictly convex. Differentiation and the substitution $s=tx$ give
+\begin{equation}
+ \frac{g'(t)}{F'(t)}=
+ \frac{\int_0^\infty [4/(1+s^2)-1]w_t(s)\dd s}
+ {\int_0^\infty w_t(s)\dd s},\qquad
+ w_t(s)=\frac{s^3\ee^{-s/t}}{(1+s^2)^2}.
+\end{equation}
+The derivative of this weighted mean is the covariance of a strictly decreasing function with $s$, divided by $t^2$. Since $F$ decreases, $\Gamma'$ increases with its argument. The endpoint values are $\Gamma(0)=0$ and $\Gamma(1)=1$. A negative value of $g$ in the scalar tests below and strict convexity give exactly one interior zero $F_*$. In particular $tF(t)$ has its unique maximum at $t_*$.
+
+If $Z$ has standard Cauchy distribution, then for $l=1,2$,
+\begin{equation}
+ (1-\zeta x-\ii t x)^{-l}=\mathbb E_Z[(1-\ii(t-\zeta Z)x)^{-l}] .
+\end{equation}
+This follows by the Laplace representation of inverse powers and $\mathbb E_Z\exp(\ii s Z)=\exp(-|s|)$. Thus $(P,a^2G)$ is an average of $(F,g)$ over $|t-\zeta Z|$ and frequency. Jensen's inequality gives
+\begin{equation}
+ a^2G\ge\Gamma(P)\ge\gamma_*(P-F_*),\qquad
+ \gamma_*=g'(t_*)/F'(t_*)>0.
+ \label{eq:jensen}
+\end{equation}
+This proves the impulse comparison in \eqref{eq:three}. The narrow-band limit with $a=1$ and $\mu=K=0$ gives sharpness of all three comparisons by the monotone zero of $F-1/2$ and the unique peak of $tF(t)$. Convergence of work is uniform over the compactified resistance axis for the windowed pulses of \S\ref{sec:wave}, by boundedness of $tF(t)$, its vanishing endpoint values and concentration with the first spectral moment. The slope has opposite signs on either side of the limiting peak.
+
+\subsection{Supporting lines}
+Put
+\begin{equation}
+ \kappa_1=\frac{t_*g'(t_*)}{t_nF'(t_n)},\qquad
+ \kappa_2=\frac{r_*F_*}{-t_nF'(t_n)}-C_* .
+\end{equation}
+Both numbers are positive. We prove the stronger pair of inequalities
+\begin{align}
+ a^2 G(r_*D)&\geq\kappa_1\{aA(D)-1/2\},\label{eq:support1}\\
+ a^2\{r_*B(r_*D)-C_*B(D)\}&\geq\kappa_2\{aA(D)-1/2\}.\label{eq:support2}
+\end{align}
+For $D<\dn$ the first right-hand side is positive, proving that work is increasing throughout $0<D'<r_*\dn$. At $D=\dn$ the second right-hand side is $\kappa_2(a-1)/2\geq0$. Multiplication by $2D\IR/(\rho a^2)$ gives the work bound in \eqref{eq:three}.
+
+For clarity consider first $\zeta=0$. At fixed frequency and with $s=t$, the residuals of \eqref{eq:support1} and \eqref{eq:support2} after spatial averaging are
+\begin{align}
+ H_1(s)&=g(r_*s)-\kappa_1[F(s)-1/2],\\
+ H_2(s)&=r_*F(r_*s)-C_*F(s)-\kappa_2[F(s)-1/2].
+\end{align}
+By construction $H_j(t_n)=H'_j(t_n)=0$. Write $H_j(s)=\avx{P_j(1,sx)}$ with
+\begin{align}
+ P_1(b,y)&=\frac{b^2-r_*^2y^2}{(b^2+r_*^2y^2)^2}
+ -\kappa_1\left(\frac{b}{b^2+y^2}-\frac12\right),\label{eq:P1}\\
+ P_2(b,y)&=\frac{r_*}{b^2+r_*^2y^2}-\frac{C_*}{b^2+y^2}
+ -\kappa_2\left(\frac{b}{b^2+y^2}-\frac12\right).\label{eq:P2}
+\end{align}
+For $b=1$ each $P_j$ has sign sequence $+,-,+$ as $y$ runs from zero to infinity. In fact, the endpoint values are positive, and the vanishing mean forces negative values. On clearing positive denominators the numerators are at most cubic in $y^2$, so there can only be two sign changes.
+
+To establish $H_j(s)\geq0$, set $y=sx$. Both the zeroth and first moments of $y\ee^{-y/t_n}P_j(1,y)$ vanish by the double zero. In the integral for $s^2 H_j(s)$ we may therefore subtract from $\exp[(1/t_n-1/s)y]$ the line joining its values at the two sign changes. For $s\ne t_n$ strict convexity leaves a remainder with exactly the signs of $P_j$. The integral is positive.
+
+For $\zeta<0$ the mode has $y=sx$ and $b=1+py$ with $p=-\zeta/t$. The elementary rational comparison
+\begin{equation}
+ (1+p)P_j(1+py,y)\ \geq\ P_j\left(1,\frac{y}{1+p/5}\right),\qquad p,y\geq0,\quad j=1,2,
+ \label{eq:certificate}
+\end{equation}
+is verified by a finite coefficient expansion below. The factor $1/5$ is an auxiliary scale used only in this inequality. Averaging the right-hand side in $x$ yields $H_j(s/(1+p/5))\geq0$. Frequency averaging completes the proof.
+
+
+
+\subsection{Bounds on the scalar constants}
+
+The script \texttt{certificate.py} uses rational endpoints. Let $f_j(x,t)=\Re(1+\ii tx)^{-j}$. Then $\partial_{\log t}f_j=j(f_{j+1}-f_j)$. For each of $F$, $g$ and their logarithmic derivatives, integrate on $[0,40]$ by composite Simpson quadrature of step $1/2048$. The exponential tail is less than $10^{-10}$. For $0<t\leq1.3$ the fourth derivative of each weighted integrand has modulus below $2\times10^5$. A direct bound follows from
+\begin{equation}
+ |\partial_x^k f_j|\leq (j)_k\,1.3^k,\qquad
+ |\partial_x^l (x\ee^{-x})|\leq 1+l,\qquad k,l\leq4,
+\end{equation}
+where $(j)_k$ denotes a rising factorial. Thus the absolute error per integral is below $2.7\times10^{-9}$ including the tail. For the node sum, enclose $\exp(-1/2048)$ by the degree 13 and 14 alternating partial sums. Successive powers and products with the signed rational factors are rounded outwards on the grid $10^{-34}\mathbb Z$.
+
+These tests give $F(0.6250011)>1/2>F(0.6250014)$ and $g(1.297881)>0>g(1.2978825)$. Evaluate the logarithmic derivatives at 0.625 and 1.29788. The root displacement in log coordinates is below $4\times10^{-5}$ for both, and $|\partial_{\log t}^2 f_j|\leq 2j(2j+1)$. Propagating these enclosures gives the boxes
+\begin{equation}
+ 2.07<r_*<2.08,\quad 0.28<\kappa_1<0.30,\quad
+ 1.11<C_*<1.12,\quad 0.47<\kappa_2<0.49 .
+ \label{eq:boxes}
+\end{equation}
+For the rounded impulse bound, direct use of the upper endpoint $F(1.297881)<0.268085$ gives $J<-0.46383$ for $a=1$. The approximations in the main text can be obtained by solving \eqref{eq:base} using \eqref{eq:H}.
+
+\subsection{Coefficient test}
+
+Write $P_j=N_j/B_j$ with
+\begin{equation}
+ B_1=(b^2+r_*^2 y^2)^2(b^2+y^2),\qquad
+ B_2=(b^2+r_*^2 y^2)(b^2+y^2).
+\end{equation}
+The numerators are obtained by multiplying \eqref{eq:P1} and \eqref{eq:P2} by these positive denominators. Substitute $r_*=(207+208v)/[100(1+v)]$, $y=(1+p/5)z$ and $b=1+py$. With $n_1=8$ and $n_2=4$, expand
+\begin{equation}
+ \frac{(1+z)^{12}(1+v)^{n_j}}{p}
+ \left[(1+p)N_j(b,y)B_j(1,z)-N_j(1,z)B_j(b,y)\right].
+ \label{eq:poly}
+\end{equation}
+The bracket vanishes at $p=0$. The expression is a polynomial in $(p,z,v)$, affine in each of the remaining constants. For $j=1$ the two endpoint choices of $\kappa_1$ in \eqref{eq:boxes} each give degrees $(12,24,8)$, 2547 positive coefficients and none negative. For $j=2$ the four corners in $(C_*,\kappa_2)$ each give degrees $(8,20,4)$, 845 positive coefficients and none negative. All unlisted coefficients vanish. The following recurrence suffices to reproduce the sign test. Store a monomial by its three non-negative exponents and coefficient. In a product, add exponent triples and sum the products of coefficients for each resulting triple. Clear the positive scalar denominators before testing signs. Interpolation in the boxes and $v\geq0$ then prove \eqref{eq:certificate}, with equality at $p=0$. This calculation uses no sampling of the $(p,y)$ plane.
+

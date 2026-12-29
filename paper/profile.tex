@@ -1,0 +1,71 @@
+\subsection{Uniform expansion and uniqueness at high stiffness}\label{app:limit}
+
+At fixed $\Omega$ let $\beta=\Omega^2/\epsilon$, $r=\lambda\Omega$
+and $x=\beta y$. Equation \eqref{eq:signsplit} gives
+\begin{equation}
+ \epsilon w=\mathbb E[\Omega^3 I(\beta,r)],\qquad
+ I(\beta,r)=\int_0^\infty \ee^{-\beta y}
+ \frac{r y\,\dd y}{(1-y)^2+r^2 y^2}.
+\end{equation}
+Call the rational kernel $K_r(y)$. Its integral up to 2 is at most
+$2\pi$, by integration of the reciprocal quadratic on the real line.
+On $y\ge2$,
+\begin{equation}
+ 0\le K_r(y)-\frac{f_r}{y}
+ =\frac{r(2-1/y)}{(1+r^2)[(1-y)^2+r^2y^2]}
+ \le \frac{4}{y^2}.
+\end{equation}
+These two bounds hold up to absolute factors after one or two
+applications of $r\partial_r$. Indeed logarithmic derivatives of
+each positive kernel or remainder relative to itself are bounded,
+since $r^2y^2/[(1-y)^2+r^2y^2]$ and $r^2/(1+r^2)$ are in $[0,1]$.
+
+Integrating $K_r$ explicitly gives
+\begin{equation}
+ \lim_{R\to\infty}\left[\int_0^R K_r(y)\dd y-f_r\log R\right]
+ =\tfrac12 f_r\log(1+r^2)+\frac{\pi-\arctan r}{1+r^2}.
+\end{equation}
+For $0<\beta\le1$ replace $\ee^{-\beta y}$ by unity in the
+integrable remainder after subtracting $f_r/y$ on $y\ge2$. The error
+is $O(\beta(1+|\log\beta|))$ by splitting at $1/\beta$.
+The subtracted integral is $f_r E_1(2\beta)$, where
+$E_1(v)=-\gamma_{\rm E}-\log v+O(v)$. Combining terms gives the
+integrands of \eqref{eq:twoterm}--\eqref{eq:profileB}. For $\beta>1$
+the error is $O(1+\log\beta)$. The constants are independent of $r$,
+including the limit $r\downarrow0$. The differentiated estimates above
+justify both logarithmic derivatives by the same bounds.
+The density \eqref{eq:pulseSpectrum} is $O(\Omega^2)$ at zero and
+$O(\Omega^{-6})$ at infinity. Integrating the two error bounds below
+and above $\sqrt\epsilon$ gives $O(\epsilon^{-1}\log^2\epsilon)$
+in \eqref{eq:twoterm}.
+
+For uniqueness put $s=1/\lambda$, $D_s=(1+s^2)(9+s^2)$ and
+$B_s^*= \mathcal A(1/s)$. Since $\mathbb E\Omega^2=5$,
+\begin{equation}
+ B_s^*=s[5-s^2Y(s)]
+   =\frac{s(45+41s^2)}{D_s}
+    -\frac{64s^6(1+\ee^{-\pi s})}{\pi D_s^2}.
+\end{equation}
+For $L=\pi D_s^3(\dd B_s^*/\dd s)/s^6$, differentiation and deletion
+of negative terms give
+\begin{align}
+ L'&\le -s(164\pi s^2-384s+270\pi)-1280+3456/s^2-18900\pi/s^3
+ \notag\\
+ &\quad+\ee^{-\pi s}(128\pi s^3+2560\pi s+3456\pi/s+3456/s^2).
+\end{align}
+The last line is bounded by $6200/s^3$ using
+$s^k\ee^{-\pi s}\le k!/\pi^k$. Also
+$3456/s^2\le1280+6912/s^3$ by splitting at 2. The quadratic has
+negative discriminant, so $L$ decreases strictly from $+\infty$ to
+$-\infty$. The script \texttt{limit\_proof.py} checks these
+coefficients and brackets the root between $2.84076580154987661218$
+and $2.84076580154987661219$.
+
+The leading profile is continuous, positive inside the axis and tends
+to zero at both ends. Its maximum is isolated and has strictly negative
+curvature. The boundedness of $\mathcal B$ and uniform convergence in
+\eqref{eq:twoterm} after division by $\log\epsilon$ confine all maxima
+to any prescribed neighbourhood of $\lambda_*$ for sufficiently large
+$\epsilon$. Uniform convergence of two derivatives on a small compact
+neighbourhood then gives strict concavity there. Expanding the first
+derivative at $\lambda_*$ gives \eqref{eq:highopt}.

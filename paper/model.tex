@@ -1,0 +1,87 @@
+\section{The outer problem and the observables}\label{sec:model}
+
+\subsection{A plane with elastic supports}
+
+A liquid of density $\rho$ occupies the upper half-space. A compact bubble at height $h$ has prescribed volume $\mathcal V(s)$ and flux $Q(s)=\dot{\mathcal V}(s)$, where $s$ is physical time. Its free-space velocity potential at distance $r$ is $-Q/(4\pi r)$. A second liquid of density $\rho_b$ occupies the lower half-space, or the back pressure is prescribed ($\rho_b=0$). Both flows are irrotational, inviscid and incompressible. Vertical position $Z$ increases upwards. The displacement $\xi$ and velocity $v$ of the plane are positive downwards (figure~\ref{fig:geometry}). At $Z=0$ we impose
+\begin{equation}
+ v=\dot\xi=-\partial_Z\phi_\pm,\qquad
+ p_+-p_-=m\dot v+Dv+K\xi,\qquad p_\pm=-\rho_\pm\dot\phi_\pm .
+ \label{eq:bc}
+\end{equation}
+Here $\rho_+=\rho$, $\rho_-=\rho_b$ and the lower velocity condition is omitted for prescribed pressure. The supported surface has mass per unit area $m\ge0$, damping coefficient $D>0$ and local stiffness $K\ge0$ in $\mathrm{kg\,m^{-2}}$, $\mathrm{Pa\,s\,m^{-1}}$ and $\mathrm{Pa\,m^{-1}}$, respectively. All perturbations start from rest. Static stresses are balanced. We exclude gravitational forcing of the bubble, tangential traction and contact. A spring here acts against a fixed support. A membrane held by its perimeter generally requires a wavenumber-dependent restoring stress, considered in appendix~\ref{app:plate}.
+
+The leading approximation requires a bubble small compared with $h$, negligible drift relative to $h$, small surface slopes and displacements relative to $h$, and negligible propagation time on the relevant time scales. The radial motion need not be linear. For a smooth pulse of duration of order $T$ and volume change of order $R^3$, typical plane speeds away from resonant amplification are of order $R^3/(Th^2)$. The corresponding ratio of dynamic to unsteady pressure is of order $(R/h)^3$. We retain the quadratic observables of this first-order field. The same estimates need separate checking near resonance.
+
+Use horizontal Fourier kernel $\exp(-\ii\boldsymbol k\boldsymbol\cdot\boldsymbol r)$ and time kernel $\exp(-\ii\omega s)$. A tilde denotes a spatial transform. At wavenumber $k=|\boldsymbol k|$ the direct potential at the plane is $-S/(2k)$ with $S=Q(s)\ee^{-kh}$. Adding the homogeneous decaying solutions gives $\widetilde\phi_+=(\widetilde v-S)/k$ and $\widetilde\phi_-=-\widetilde v/k$ there. Hence
+\begin{equation}
+ M_k\ddot{\widetilde\xi}+D\dot{\widetilde\xi}+K\widetilde\xi
+   =\frac{\rho}{k}\ee^{-kh}\dot Q,\qquad
+ M_k=m+\frac{\rho+\rho_b}{k}.
+ \label{eq:osc}
+\end{equation}
+The fluid added mass sets the natural frequency $\omega_k=\sqrt{K/M_k}$ for $K>0$. Define
+\begin{align}
+ x=2kh,\qquad a=1+\rho_b/\rho,\qquad
+ \mu=\frac{m}{2\rho h},\qquad \kappa=\frac{K}{2\rho h},\qquad
+ \delta=\frac{D}{2\rho h a},\notag\\
+ \zeta=\frac{\kappa/\omega^2-\mu}{a},\qquad
+ t=\frac{\delta}{|\omega|},\qquad z=\zeta+\ii t,\qquad U=\frac{1}{1-zx}.
+ \label{eq:vars}
+\end{align}
+For $\omega>0$ the transformed velocity is $\widehat v=\widehat Q\ee^{-kh}U/a$, with conjugate transfer at negative frequencies. The symbol $t$ henceforth measures damping at a chosen frequency. An undamped resonance at positive $x$ requires $\zeta>0$ and occurs at $x=1/\zeta$. Raising the stiffness can bring this pole into the part of the spatial spectrum carrying most of the energy.
+
+\begin{figure}
+ \centering\includegraphics[width=\textwidth]{Fig1.pdf}
+ \caption{(a) Source, plane and sign conventions. (b) Spatial density $t x\ee^{-x}|U|^2$ of dimensionless work at a single frequency with $\zeta=1$. The area remains finite as the resonance narrows.\space Diagram and curves drawn with AI-assisted code.}
+ \label{fig:geometry}
+\end{figure}
+
+\subsection{Impulse and dissipation}
+
+Put $M=\int_{\mathbb R}Q^2\dd s>0$. The positive reference $\IR=\rho M/(16\pi h^2)$ is the magnitude of the impulse at a rigid plane. We use the probability measures
+\begin{equation}
+ \avx{\cdot}=\int_0^\infty (\cdot)\,x\ee^{-x}\dd x,\qquad
+ \dd\nu=\frac{|\widehat Q|^2}{2\pi M}\dd\omega,\qquad
+ \avg{\cdot}=\mathbb E_\nu\avx{\cdot},\qquad
+ \bar\omega=\mathbb E_\nu|\omega|.
+ \label{eq:prob}
+\end{equation}
+We take real fluxes with $M,\bar\omega$ finite. Derivations for smooth pulses extend by density using the bounds below. The spectral moment condition controls the total work for weak damping. In particular the estimates do not require a single oscillation frequency.
+
+The reflected contribution to the normal Kelvin impulse is positive away from the plane. The plane balance \citep[][equation (7.2)]{Blake1988} and the heat produced in the dampers give
+\begin{align}
+ I&=\frac{\rho}{2}\int_{\mathbb R}\int_{\mathbb R^2}
+    (v^2-|\boldsymbol\nabla_\parallel\phi_+|^2)\dd^2\boldsymbol r\dd s,\qquad
+ W=D\int_{\mathbb R}\int_{\mathbb R^2}v^2\dd^2\boldsymbol r\dd s .
+ \label{eq:iw}
+\end{align}
+Both integrals cover the entire plane and include all subsequent relaxation. The instantaneous spatial difference in $I$ reduces by Parseval to $-\rho Q U_{\rm ref}$ after multiplication by $\rho/2$, where
+\begin{equation}
+ U_{\rm ref}=-\int_{\mathbb R^2}\ee^{-kh}
+ (\widetilde v-S/2)\frac{\dd^2\boldsymbol k}{(2\pi)^2}
+\end{equation}
+is the upward reflected velocity at the source \citep[cf.][]{Best1994}. Thus the impulse stops changing when $Q$ vanishes, even if the plane continues to move. Integrating a reflected pressure-gradient force $-\mathcal V\partial_Z p_{\rm ref}$ at fixed position adds the endpoint term $\rho[\mathcal V U_{\rm ref}]$. This distinction matters at a finite-volume turning point. A wall pressure gauge measures another quantity.
+
+Define $A=\avg{\Re U}/a$, $B=\avg{|U|^2}/a^2$ and $G=\avg{\Re(U^2)}/a^2$. In spectral variables the velocity difference in \eqref{eq:iw} is proportional to $|U/a|^2-|U/a-1|^2$. Time and space Parseval then yield
+\begin{equation}
+ J=\frac{I}{\IR}=2A-1,\qquad
+ W=\frac{2D\IR}{\rho}B,\qquad
+ \left.\frac{\partial W}{\partial D}\right|_{Q,h,m,K,a,\rho}
+      =\frac{2\IR}{\rho}G .
+ \label{eq:obs}
+\end{equation}
+The derivative follows from $\partial_D(D|U|^2)=\Re(U^2)$, bounded in modulus by $|U|^2$, with local domination at positive damping. A stationary point can be a minimum. We reserve $\dn$ for any positive zero of $J$, $\ds$ for any positive zero of $G$ and $\dpk$ for a positive global maximiser, when it exists.
+
+We shall distinguish the two dimensionless work ratios
+\begin{equation}
+ R_{\rm n}=\frac{W(\dn)}{\sup_{D>0}W(D)},\qquad
+ \mathcal E=\frac{aW}{4h\IR\bar\omega}.
+ \label{eq:ratios}
+\end{equation}
+In $R_{\rm n}$ the flux and every parameter except $D$ are held fixed. In $\mathcal E$ the reference energy is proportional to the squared homogeneous half-derivative norm of the flux. It is calculable without a resistance sweep. It is a source scale, so $\mathcal E$ need not be smaller than one. The convenient variables
+\begin{equation}
+ P=aA=\tfrac12 a(1+J),\qquad V=a^2B,\qquad
+ \mathcal W=\frac{aW}{4h\IR}=\delta V=\bar\omega\mathcal E
+ \label{eq:norm}
+\end{equation}
+make $\partial_\delta\mathcal W=a^2G$. Thus $P=a/2$ at neutrality.

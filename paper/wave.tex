@@ -1,0 +1,147 @@
+\section{A work bound set by the pulse spectrum}\label{sec:wave}
+
+\subsection{A distribution of resonant wavenumbers}
+
+The single-frequency impulse, work and slope involve three bounded harmonic functions of $z$ in the upper half-plane. To see the common origin of these functions, define
+\begin{equation}
+ H(z)=\int_0^\infty\frac{\ee^{-x}}{1-zx}\dd x
+     =\int_{\mathbb R}\frac{f(y)}{y-z}\dd y,\qquad
+ f(y)=
+ \begin{cases}
+ \ee^{-1/y}/y,&y>0,\\
+ 0,&y\le0 .
+ \end{cases}
+ \label{eq:H}
+\end{equation}
+The second form follows by setting $y=1/x$. In particular,
+\begin{align}
+ j(z)&=\avx{\Re U}=\Re[(H-1)/z],\qquad
+ p(z)=t\avx{|U|^2}=\Im H,\notag\\
+ g(z)&=\avx{\Re(U^2)}=\Re H'(z),\qquad
+ zH'=(H-1)/z-H .
+ \label{eq:harm}
+\end{align}
+The last identity follows by integrating $\partial_x U=zU^2$ against $\ee^{-x}$. Here $g(\ii t)$ coincides with the real function $g(t)$ in \eqref{eq:base}. In what follows we indicate a complex argument explicitly. The desired quantities are
+\begin{equation}
+ P=\mathbb E_\nu j,\qquad \mathcal W=\mathbb E_\nu[|\omega|p],\qquad
+ a^2G=\mathbb E_\nu g .
+ \label{eq:weights}
+\end{equation}
+Only work uses the additional frequency weight.
+
+Each function in \eqref{eq:harm} is a Poisson integral of its limiting values on the real line, with kernel $\Pi_t(s)=t/[\pi(s^2+t^2)]$. For $p$ this follows directly from \eqref{eq:H}. For $j,g$ the analytic functions have Cauchy densities $f(y)/y$ and $f'(y)$, respectively, by subtraction and integration by parts. Both densities extend smoothly across zero and decay as $O(y^{-2})$. Subtraction of the density at the observation point on a symmetric interval of radius one controls the local principal value by a derivative bound. The remainder is controlled by the integrable tail. This gives bounded continuous traces tending to zero at infinity and the Poisson representations by uniqueness of bounded harmonic extension. At a real argument $q\ne0$ put $u=1/q$. The boundary values of $(j,p,g)$ are
+\begin{align}
+ h_0(u)&=u[u\ee^{-u}\mathrm{Ei}(u)-1],\qquad p_b(q)=\pi f(q),\notag\\
+ g_0(u)&=(u-1)h_0(u)-u ,
+ \label{eq:traces}
+\end{align}
+where $\mathrm{Ei}$ is the real principal value exponential integral. These follow by shifting $x$ by $u$ in \eqref{eq:H}. The triple is $(1,0,1)$ at $q=0$. For $q<0$ the original integrals give $0<g_0\le h_0<1$.
+
+At positive $q$, $u$ is the resonant wavenumber in units of $1/(2h)$. As $u$ increases the work density at resonance first grows and then loses weight through spatial attenuation (figure~\ref{fig:geometry}). Since $\max f=1/\ee$ at $q=1$, \eqref{eq:weights} yields
+\begin{equation}
+ \boxed{\quad 0<\mathcal E<\pi/\ee,\qquad h_-<P<h_+.\quad}
+ \label{eq:separate}
+\end{equation}
+Here $h_-=\min_{u>0}h_0(u)\simeq-0.448322$ and $h_+=\max_{u>0}h_0(u)\simeq1.784111$. Indeed $h_0'=1+(2/u-1)h_0$. Any critical point below two is a negative minimum and any one above two a positive maximum since $h_0''=-2h_0/u^2$ there. The derivative changes sign in $(0.61909,0.61910)$ and $(4.55066,4.55067)$, respectively. Positive Poisson weights make the inequalities strict. These bounds imply, for example, that no neutral resistance exists for $a\ge2h_+$. Equal densities, excluded from positive neutrality by the zero-stiffness comparison, allow it for $K>0$ since $h_+>1$ and $P\to0$ at large $D$.
+
+The limits are sharp for any fixed $K>0$ and $\mu\ge0$ in the local model. For given $q>0$ take $\omega_q=\sqrt{\kappa/(\mu+a q)}$. Concentrate the spectrum around $\pm\omega_q$ at fixed damping and then let $D$ tend to zero. For instance use $\mathcal V(s)-\mathcal V(-\infty)=A_0\chi(s/L)[1-\cos(\omega_q s)]$ with $\chi$ smooth, non-negative, compactly supported and non-zero. As $L$ grows, the derivative of the window contributes a vanishing fraction of the flux power, also in the first absolute moment. Its remaining spectrum concentrates by Fourier scaling. At each stage the amplitude $A_0$ may be reduced to keep the outer problem linear. This construction allows many oscillations. Sharpness for a single growth and collapse is a separate question.
+
+\subsection{Where the energy goes}
+
+For a smooth compact pulse and $K>0$, let $W_D(S)$ denote heat accumulated up to time $S$ from rest. The bounded kernel $p$ gives, by dominated convergence,
+\begin{align}
+ \lim_{D\downarrow0}W_D(\infty)
+ &=\frac{4h\IR}{a}\mathbb E_\nu[|\omega|\pi f(\zeta)]\notag\\
+ &=\frac{\rho^2}{4\pi}\int_0^\infty
+ \frac{\ee^{-2kh}\omega_k^2|\widehat Q(\omega_k)|^2}{k M_k}\dd k .
+ \label{eq:wave}
+\end{align}
+For the second line use $k=\rho a\omega^2/(K-m\omega^2)$ on the positive resonant frequency interval. Independently, solve \eqref{eq:osc} at $D=0$. The residual energy of a mode after forcing equals the squared modulus of the Fourier transform of its force at $\omega_k$ divided by $2M_k$. Multiplication by $k\dd k/(2\pi)$ gives exactly \eqref{eq:wave}. The mass term includes both liquids. For $m=0$, $a=1$ and $K=\rho g_{\rm grav}$ the pole has the familiar deep-water form, up to the choice of vertical direction \citep{Mandal1986,Chen2019}. The analogy is with the reflected field. No buoyancy force has been added to the bubble.
+
+At every fixed finite time the small-damping limit of $W_D(S)$ is zero. The velocity in \eqref{eq:osc} is bounded by $\rho\ee^{-kh}\|\dot Q\|_1/(kM_k)$ by the energy estimate for the unforced oscillator. Its square is integrable in the horizontal Fourier plane uniformly in $D$. On a finite interval the factor $D$ therefore forces the heat to zero. In contrast, integration over all time at $D>0$ includes decay on time scales of order $M_k/D$. After the forcing the kinetic and elastic energy decays completely for each $k>0$. These two orders of limits explain the finite intercepts in figure~\ref{fig:decay}. At exactly zero resistance the heat is zero for all times. As $D\to\infty$, $p\to0$ pointwise and \eqref{eq:separate} gives $W\to0$. A finite positive supremum therefore need not be a maximum on the open resistance axis.
+
+\begin{figure}
+ \centering\includegraphics[width=\textwidth]{Fig3.pdf}
+ \caption{Effect of observation time for \eqref{eq:pulse}. (a) Heat over all time in units of $4h\IR/T$. The two limits from \eqref{eq:wave} are $0.88511$ and $1.03126$. (b) Heat up to the end of contraction, in the same units, obtained by subtracting the residual mode energies at $\tau=\pi$. The two stiffnesses are near the crossing and the loss of a positive peak.\AIplot}
+ \label{fig:decay}
+\end{figure}
+
+A second estimate clarifies the role of the spectral assumption. Even if $K$ depends on $k$ and is positive, each mode obeys
+\begin{equation}
+ \int_{\mathbb R}\frac{D\,\dd\omega}
+ {D^2+[M_k\omega-K(k)/\omega]^2}=\frac{\pi}{M_k}.
+\end{equation}
+On the positive half-axis set $\sigma_k=M_k\omega-K(k)/\omega$. The odd part of $\dd\omega/\dd\sigma_k=(1+\sigma_k/\sqrt{\sigma_k^2+4M_kK(k)})/(2M_k)$ integrates to zero. Thus Fourier transformation of \eqref{eq:osc} gives
+\begin{equation}
+ W\le\frac{\rho^2\|\omega\widehat Q\|_\infty^2}{4\pi}
+ \int_0^\infty\frac{\ee^{-2kh}}{kM_k}\dd k
+ \le\frac{\rho}{8\pi ah}\|\omega\widehat Q\|_\infty^2 .
+ \label{eq:supnorm}
+\end{equation}
+This bounds work for a fixed smooth pulse even in the presence of wave blocking. The norm in \eqref{eq:supnorm} can grow at fixed $M\bar\omega$ as the bandwidth decreases.
+
+
+\subsection{Time needed to observe the dissipated energy}\label{sec:window}
+
+The time scale $M_k/D$ is different for every mode. We quantify the
+effect for the single pulse \eqref{eq:pulse} with prescribed back pressure,
+allowing $\mu\ge0$ and $\epsilon>0$. Write $\theta$ for elapsed time
+after shut-off in units of $T$. Define the uncollected work
+$\mathscr R_d(\theta)=T[W_D(\infty)-W_D((\pi+\theta)T)]/(4h\IR)$.
+For each $x$ set
+\begin{equation}
+ b=(1+\mu x)^{-1},\qquad y=xb,\qquad
+ \alpha+\beta=dy,\qquad \alpha\beta=\epsilon y .
+\end{equation}
+The transfer in appendix~\ref{app:singlecoincidence} is now multiplied
+by $b$ with $x$ replaced by $y$ in the two poles. Introduce
+\begin{equation}
+ \Psi(z)=\int_0^\pi q'(\tau)\ee^{-z(\pi-\tau)}\dd\tau
+       =\frac{8z^2(1+\ee^{-\pi z})}{(1+z^2)(9+z^2)},\qquad
+ F_z=\Psi(z)\ee^{-z\theta}.
+\end{equation}
+The apparent singularities of $\Psi$ are removable. Convolution of
+\eqref{eq:osc} through the pulse, followed by free decay, gives the
+velocity and displacement factors
+\begin{equation}
+ v_x=\frac{\alpha F_\alpha-\beta F_\beta}{\alpha-\beta},
+ \qquad \xi_x=\frac{F_\beta-F_\alpha}{\alpha-\beta},
+ \qquad
+ \mathscr R_d(\theta)=\frac1{2\pi}\int_0^\infty
+ \ee^{-x}b\left[v_x^2+\epsilon y\xi_x^2\right]\dd x .
+ \label{eq:residual}
+\end{equation}
+Here $\widetilde v=Q_0\ee^{-kh}b v_x$ and
+$\widetilde\xi=TQ_0\ee^{-kh}b\xi_x$. The last expression is the
+kinetic plus elastic energy remaining at that instant, with
+$\int q^2\dd\tau=\pi$. Use continuous limits at repeated roots.
+
+At fixed $u=d\theta\ge0$ we find
+\begin{align}
+ \mathscr R_0^*(u)
+ &=\lim_{d\downarrow0}\mathscr R_d(u/d)
+ =\frac1{2\pi}\int_0^\infty
+   \ee^{-x-uy} b\,|\Psi(\ii\sqrt{\epsilon y})|^2\dd x,\notag\\
+ \mathscr R_0^*(u)&\sim\frac{256\epsilon^2}{81\pi u^3}
+ \quad (u\to\infty).
+ \label{eq:gate}
+\end{align}
+Indeed, for fixed $x$ the poles eventually form a conjugate pair with
+real part $dy/2$. The oscillatory phase cancels in the leading sum of
+the two energies. The norm of the unforced state $(v_x,\sqrt{\epsilon y}\xi_x)$
+is non-increasing, so the bracket in \eqref{eq:residual} is bounded by
+$\|q'\|_1^2$. Dominated convergence gives the first line. For the second,
+$y\sim x$ and $|\Psi(\ii\sqrt{\epsilon y})|^2\sim256\epsilon^2 x^2/81$
+as $x\downarrow0$. Any interval $x\ge x_0>0$ contributes exponentially
+little, and scaling $x$ by $1/u$ gives the coefficient. The algebraic
+tail describes the limiting curve after taking $d\downarrow0$.
+It originates in the long waves with large fluid added mass.
+
+At $u=0$, \eqref{eq:gate} gives the entire weak-damping work.
+The limiting curve decreases strictly to zero. Thus to collect a
+fixed fraction $\eta\in(0,1)$ of the heat one needs an additional
+time asymptotic to $T u_\eta/d$, where
+$\mathscr R_0^*(u_\eta)=(1-\eta)\mathscr R_0^*(0)$.
+For $\mu=0$ and $\epsilon=1.790762575$ the values for $90$, $95$ and
+$99\,\%$ are $1.702$, $2.523$ and $5.345$, respectively.
+We examine the dimensional consequences in \S\ref{sec:dimensions}.

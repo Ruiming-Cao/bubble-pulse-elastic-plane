@@ -1,0 +1,16 @@
+profile, peak, ratio cosines 6.449866258012056 0.352017757285629
+spatial check cosines 2.0 0.5 1000.0 4.497952309948713e-09
+spatial check cosines 2.0 0.5 100000000.0 2.2119285145949253e-07
+spatial check cosines 3.0 2.0 1000.0 9.790262830963422e-10
+spatial check cosines 3.0 2.0 100000000.0 2.184556476445686e-07
+profile, peak, ratio gaussian 1.0793725967551615 0.6232451356741036
+spatial check gaussian 2.0 0.5 1000.0 1.1481902602511572e-12
+spatial check gaussian 2.0 0.5 100000000.0 1.7627572698780345e-13
+spatial check gaussian 3.0 2.0 1000.0 7.539224148231155e-13
+spatial check gaussian 3.0 2.0 100000000.0 7.234399396107799e-14
+sound: stiffness, scaled heat, extra scaled heat 1.805034798 3.124078470455818 0.0203877529285614
+sound: stiffness, scaled heat, extra scaled heat 47.24795784 6.812803913152269 0.674655998715966
+sound: stiffness, scaled heat, extra scaled heat 200.0 8.149197466733552 1.6275109416976703
+sound: stiffness, scaled heat, extra scaled heat 1000000.0 11.054504752624423 4.506821846221298
+sound: stiffness, scaled heat, extra scaled heat 1000000000000.0 11.977130721671807 5.4783330702753394
+Independent angular checks passed.

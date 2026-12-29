@@ -1,0 +1,10 @@
+Figure  Page   Scale   Base_pt  Script_pt  Min_line_pt   Embedded TrueType subsets
+Fig1       3  0.75908    9.00     6.30       0.584        TimesNewRomanPS-ItalicMT, TimesNewRomanPSMT
+Fig2       5  0.75908    9.00     6.30       0.584        TimesNewRomanPS-ItalicMT, TimesNewRomanPSMT
+Fig3       8  0.75908    9.00     6.30       0.584        TimesNewRomanPS-ItalicMT, TimesNewRomanPSMT
+Fig4      10  0.75908    9.00     6.30       0.584        TimesNewRomanPS-ItalicMT, TimesNewRomanPSMT
+Fig5      12  0.75908    9.00     6.30       0.584        TimesNewRomanPS-ItalicMT, TimesNewRomanPSMT
+Fig6      13  0.75908    9.00     6.30       0.584        TimesNewRomanPS-ItalicMT, TimesNewRomanPSMT
+Fig7      16  0.75908    9.00     6.30       0.531        TimesNewRomanPS-ItalicMT, TimesNewRomanPSMT
+All 7 graphics streams match their standalone files. Sizes are PDF points at placed width.
+Script size applies to mathematical subscripts and superscripts, including logarithmic ticks.

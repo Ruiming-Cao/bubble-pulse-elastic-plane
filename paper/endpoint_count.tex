@@ -1,0 +1,67 @@
+\subsection{Counting the zeros of the endpoint slope and impulse}\label{app:count}
+
+The two certified crossings of $g_{\rm end}$ exhaust its zeros on
+$\epsilon>0$. To see this, at fixed $x$ apply
+$1+\epsilon\partial_\epsilon+d\partial_d$ to the transfer in
+\eqref{eq:scorr}, or equivalently to $U$ in \eqref{eq:vars}.
+This gives $U^2$ since the denominator of $U$ is affine with constant
+term one. Taking its real part and integrating gives $w_d$. The kernel
+bounds following \eqref{eq:spair} permit passage to $d=0+$ in the
+time representation, where $K_x(z)=\cos(\sqrt{\epsilon x}\,z)$.
+Thus, with $y=\epsilon x$, $F(y)=\Re Y(\ii\sqrt y)$ and
+$L(\sqrt y)=F(y)+y F'(y)$,
+\begin{equation}
+ g_{\rm end}(\epsilon)=\epsilon^{-2}G_b(1/\epsilon),\qquad
+ G_b(s)=\int_0^\infty y\ee^{-sy}L(\sqrt y)\dd y .
+ \label{eq:endsign}
+\end{equation}
+For $v=\sqrt y$, $D_b=(y-1)(y-9)$, $P_b=41y^2-90y+81$ and
+$C_b=3y^2+10y-45$, differentiation yields
+\begin{equation}
+ L(v)=\frac{P_b-32y^2\cos(\pi v)+32v^3 C_b\sin(\pi v)/(\pi D_b)}{D_b^2}.
+\end{equation}
+The apparent singularities at $v=1,3$ are removable since
+$F(v^2)=-\int_0^\pi C'(z)\cos(vz)\dd z$.
+Consequently $|L''(v)|\le\sqrt{5}(2\pi^3/3+3\pi^4/4)<220$ on $[0,6]$.
+
+The script \texttt{endpoint\_count.py} checks this trace on a uniform
+grid of 1025 panels of width $h_b=6/1025$ avoiding both removable
+singularities. All nodal moduli exceed $220h_b^2/8$, the linear
+interpolation error bound. Only panels 307 and 673 (counting from
+zero) have opposite endpoint signs and both secant slopes have modulus
+above $220h_b$. Thus each contains one simple zero.
+For $v\ge6$ the polynomial
+$9(P_b^2-32^2y^4)D_b^2-32^2 y^3 C_b^2$ has strictly positive
+coefficients in $y-36$. Since $\pi>3$ and $P_b>0$, the combined
+trigonometric amplitude is smaller than $P_b$ and $L>0$.
+
+If $y_1<y_2$ are the squared zeros,
+$(\partial_s+y_2)(\partial_s+y_1)G_b(s)>0$ for $s>0$,
+as the integrand acquires the factor $(y-y_1)(y-y_2)$.
+Thus $\ee^{y_2 s}(\partial_s+y_1)G_b$ increases strictly.
+By Rolle's theorem $\ee^{y_1 s}G_b$ has at most two zeros.
+The two local results therefore imply $g_{\rm end}<0$ precisely
+between $\epsilon_c$ and $\epsilon_r$, and $g_{\rm end}>0$ outside
+the closed interval. A positive global maximiser must exist whenever
+$g_{\rm end}>0$. The comparison at non-positive slope follows in
+\S\ref{app:gap}.
+
+For the impulse, replacing $L(v)$ in \eqref{eq:endsign} by
+$2F(v^2)-1$ gives $J(0+,\epsilon)$. On the same grid this trace has
+second derivative bounded by $2\sqrt5\,\pi^3/3<47$. The same tests with
+$47$ replacing $220$ give one simple sign change, in panel 370.
+For $v\ge6$,
+$F(y)=(9-5y)/D_b-64v^3\sin(\pi v)/(\pi D_b^2)<1/2$
+since $D_b>y^2/2$. A single integrating factor now proves at most one
+zero in stiffness. The quadrature of \S\ref{app:return}, with integrand
+$2x\ee^{-x}F(\epsilon x)$ bounded in modulus by $10^7$ on the same discs
+and total error below $10^{-23}$, gives opposite impulse signs $+, -$
+at the ends of
+\begin{equation}
+ 2.510815552703<\epsilon_J<2.510815552704 .
+ \label{eq:neutralend}
+\end{equation}
+This brackets the unique zero of the endpoint impulse. For
+$0<\epsilon<\epsilon_J$, at least one positive neutral resistance
+exists since $J\to-1$ as $d\to\infty$. The endpoint argument does
+not count the neutral resistances at finite damping.

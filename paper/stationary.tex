@@ -1,0 +1,61 @@
+\section{Sharp impulse limits at stationary dissipation}\label{app:station}
+
+For $K>0$ and any positive stationary resistance we obtain
+\begin{equation}
+ C_-< P=\tfrac12 a(1+J)< C_+,\qquad
+ C_-=-0.2663943284\ldots,\qquad C_+=1.4840808029\ldots .
+ \label{eq:stationWindow}
+\end{equation}
+Both endpoints are sharp for stationary points with unrestricted prescribed histories. Only the lower endpoint is sharp for maxima. A phase reversal can make $P$ negative, while resonant amplification can raise it above unity.
+
+\subsection{Supporting lines}
+
+Write $q$ for a real boundary point of the upper half-plane and $u=1/q$. The pair $(P,a^2G)$ is an average of $(h_0,g_0)$, first under the Poisson kernel centred at $\zeta+\ii t$ and then under the temporal power spectrum. The traces, including their limits at zero and infinity, are given in \eqref{eq:traces}.
+
+Set $L_c=h_0-cg_0$, $p=1+1/c$ and $B_c=1+c-cu$, with $0<c<1$. For $u<0$ the original integral at real $q<0$ gives $0\leq g_0\leq h_0\leq1$. For $u>0$, $h_0'=(2/u-1)h_0+1$ gives
+\begin{align}
+ \frac{\dd}{\dd u}\frac{L_c-C}{B_c u^2\ee^{-u}}&=\frac{\ee^u Q(u)}{u^3B_c^2},\notag\\
+ Q(u)&=2C(1+c)+[1+c-C(1+4c)]u+c(C+c-1)u^2 .
+ \label{eq:stationQ}
+\end{align}
+Here $Q$ denotes an auxiliary polynomial only. At $p$, $L_c=1+c$.
+
+For the upper support take the root $u_*$ of $g_0=0$ between $3.0657708258384584$ and $3.0657708258384585$. Set $c=1/u_*$ and $C=C_+=u_* /(u_*-1)$. Then $L_c(u_*)=C$ and $L_c'(u_*)=0$. The quadratic opens upwards and has roots $u_*<p<v$, with $4.85<v<4.86$ and $L_c(v)-C<-0.35$. Hence the quotient on the left of \eqref{eq:stationQ} has maximum zero to the left of $p$ and positive minimum to its right. Thus $L_c\leq C_+$, with equality only at $u_*$.
+
+For the lower support let $c$ vary from $c_l=0.77779886$ to $c_r=0.77779888$. Minimise $L_c$ separately on $[0,p]$ and $[p,\infty]$, using the endpoint limits. Both minima vary continuously by compactification. For $-0.26640\leq C\leq-0.26639$ the quadratic opens downwards with roots $u_1\in(0.3454,0.3456)$ and $u_2\in(7.213,7.216)$ on opposite sides of $p$. In each interval the sign of the minimum minus $C$ is exactly that of $L_c(u_i)-C$, by \eqref{eq:stationQ} and the change of sign of $B_c$. At $C=-0.26640$ both tests are positive at both endpoint slopes and hence the bound holds throughout by linearity in $c$. Also $L_c(0.3455)<-0.26639$. At $C=-0.2663943285$ the two signs are $(-,+)$ at $c_l$ and $(+,-)$ at $c_r$. Thus the minima coincide for an intermediate slope. Call their common value $C_-$. It lies in the tested range, and both roots are contacts.
+
+At the contacts $g_0=[(u-1)C_--u]/B_c$ has signs $(-,+)$. A mixture with zero mean $g_0$ therefore attains $C_-$ in the boundary problem. For a numerical enclosure the tests at $c=0.77779886711$, $C=-0.2663943285$ are both positive. Mixing $u=0.3454748736$ and $7.2144693702$ at zero mean $g_0$ gives $P<-0.2663943284$. These comparisons enclose $C_-$ without assuming a numerical optimiser is exact. Poisson averaging makes both supporting inequalities strict for $D>0$. At $G=0$ they give \eqref{eq:stationWindow}.
+
+The sign tests in \texttt{stationary.py} use rational intervals. In $\mathrm{Ei}(u)$ add the first 80 terms $u^j/(j\,j!)$ to Euler's constant and $\log u$. For $0<u<8$ twice the next term bounds the tail. The logarithm uses the odd series for twice the inverse hyperbolic tangent after binary scaling. Euler--Maclaurin summation for the 64th harmonic number through $B_{14}$ bounds the remainder by $|B_{14}|/(14\cdot64^{14})$.
+
+\subsection{Which endpoints can be reached at a maximum?}
+
+At the upper contact $\partial_t\Re H'=-\pi f''(1/u_*)>0$ on the real boundary, since $\Im H$ is the Poisson extension of $\pi f$. Thus at small $D$ one may tune a single frequency near this contact to achieve $G=0$. Indeed $g_0'(u_*)=h_0(u_*)>0$, so nearby frequencies bracket zero with $\mu=0$ and $K$ fixed. The resulting stationary points are minima.
+
+In fact no sequence of local maxima can approach $C_+$. The strict upper support away from its single contact forces concentration of the temporal probability in $(\zeta,t)$ at $(1/u_*,0)$ along any such sequence. The slack is continuous and bounded away from zero off any neighbourhood, including at infinity. With $b=\mu/a$, the sign of the second resistance derivative of work is the sign of the temporal mean of
+\begin{equation}
+ \sqrt{\frac{\zeta+b}{1+b}}\ \partial_t\Re H'(\zeta+\ii t).
+\end{equation}
+This multiplier is uniformly bounded. Its prefactor is at most $\sqrt{1+\max(\zeta,0)}$. For large positive $\zeta$ the Poisson integral of $f''$ is $O(1/\zeta)$ uniformly in $t$, by splitting at $\zeta/2$, since $f''$ is integrable and decays as $q^{-3}$. Near the contact the multiplier is uniformly positive even as $b$ varies. Concentration therefore implies positive curvature.
+
+For the lower contacts take $\mu=0$, $K$ fixed. Choose two angular frequencies giving $\zeta_1=Y_1=1/u_1$ and $\zeta_2=Y_2=1/u_2$. Write $\chi=\omega_2/\omega_1=\sqrt{u_2/u_1}$ and let the power ratio of the second to the first be $r$. We have
+\begin{equation}
+ 2.89<Y_1<2.90,\enspace 0.138<Y_2<0.139,\enspace 4.56<\chi<4.58,\enspace
+ 0<r_0=-g_0(u_1)/g_0(u_2)<0.05 .
+\end{equation}
+Use $d=t_1$ as resistance coordinate. Up to a positive factor the work of the two tones and its derivative are
+\begin{align}
+ W(d)&=\int_0^\infty \frac{d\,\mathcal M(s)}{s^2+d^2}\dd s,\qquad
+ W'(d)=\int_0^\infty \frac{s \mathcal M'(s)}{s^2+d^2}\dd s,\notag\\
+ \mathcal M(s)&=f(Y_1+s)+f(Y_1-s)+r\chi[f(Y_2+s/\chi)+f(Y_2-s/\chi)] .
+ \label{eq:stationM}
+\end{align}
+The derivative follows by parts. For $0<r<0.05$, $\mathcal M'$ changes sign only once, from positive to negative. To check this, $f'(q)=\ee^{-1/q}(1-q)/q^3$ and $f''(q)=\ee^{-1/q}(1-4q+2q^2)/q^5$ for $q>0$. Put $z_\pm=1\pm1/\sqrt2$.
+\begin{itemize}
+\item Up to $s=Y_1-1.2$ both differences of first derivatives are positive. For the first use monotonicity above $z_+$, or, if $Y_1-s<z_+$, use $f'(Y_1-s)<-0.050$ and $f'(Y_1+s)>-0.037$. For the second use $2Y_2<z_-$ while $s<\chi Y_2$, and $0<Y_2+s/\chi<1$ thereafter in this range.
+\item From $Y_1-1.2$ to $Y_1-0.7$, $\mathcal M''<0$ since $f''(Y_1-s)<-0.078$, $f''(Y_1+s)<2/4^3$ and the second pair contributes negatively.
+\item From $Y_1-0.7$ to $Y_1$, $\mathcal M'<-0.020+0.35r<0$. From $Y_1$ to $\chi(1-Y_2)$, $\mathcal M'<-0.015+0.16r<0$. Thereafter both differences are negative.
+\end{itemize}
+For increasing $d$ the ratio of the new derivative kernel to the old one increases strictly in $s$. Subtract its value at the sign change to see that a zero of $W'$ is followed only by negative values. This works also from $d=0$ since $\mathcal M'(s)=O(s)$ there. At $r=r_0$, $W'(0+)=0$. For $r$ slightly larger it is positive. As $W$ tends to zero at infinity, there is then a unique global maximum and it tends to $d=0$ as $r\downarrow r_0$. The corresponding $P$ tends to $C_-$.
+
+Finally, replace each tone by the derivative, normalised in $L^2$, of a windowed sinusoid, using smooth compact windows of increasing duration and disjoint time supports. These pulses have zero net volume change and arbitrary common amplitude. The spectra concentrate at the signed frequencies with vanishing absolute cross terms even weighted by $1+|\omega|$, by rapid Fourier decay. The impulse and slope converge locally uniformly at positive resistance. For the upper construction the two bracketing frequencies can therefore be joined continuously to restore exact stationarity. Work converges uniformly on the whole resistance axis, since the single-frequency kernel is bounded by a constant times $|\omega|$ and is jointly continuous near either carrier on the compactified axis by the Poisson formula. At fixed $r>r_0$ the two-tone peak has a strict gap outside any neighbourhood of its location, including the endpoints. The pulse maxima therefore converge to it. Taking $r\downarrow r_0$ last proves lower sharpness for global maxima.

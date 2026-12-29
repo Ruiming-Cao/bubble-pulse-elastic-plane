@@ -1,0 +1,6 @@
+Right-limit value, neutral exclusion and strict concavity on [0,.1] verified.
+Critical stiffness in (1.7907625,1.79076265); limiting J in (.59004,.59008).
+Tail comparisons passed: 37 accepted panels.
+Total evaluations: 77
+The unique neutral resistance lies in (.57,.59).
+As stiffness increases to critical, the peak approaches 0 with slope in (-6.6,-6.3).

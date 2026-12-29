@@ -1,0 +1,360 @@
+\section{Why a positive optimum returns at high stiffness}\label{sec:stiff}
+
+\subsection{Two changes of the endpoint slope}
+
+The loss of a positive maximum in \eqref{eq:end} is reversible upon
+further stiffening. We keep the same pulse, $a=1$ and $\mu=0$. Here
+$w(0+,\epsilon)$ means the limit of the all-time heat as $d\downarrow0$.
+Setting $d=0$ in the damper would instead give zero heat.
+
+Consider the slope $g_{\rm end}(\epsilon)=w_d(0+,\epsilon)$.
+For all $\epsilon>0$ it has exactly two zeros, with signs
+\begin{equation}
+\begin{array}{c|ccc}
+ \epsilon &(0,\epsilon_c)&(\epsilon_c,\epsilon_r)&(\epsilon_r,\infty)\\ \hline
+ g_{\rm end}& + & - & +
+\end{array}
+\qquad
+\begin{array}{l}
+ \epsilon_c\simeq1.790763,\\
+ \epsilon_r\simeq69.505009 .
+\end{array}
+\label{eq:returns}
+\end{equation}
+At either end of the stiffness range the positive slope, continuity
+and decay at infinite resistance force a positive global maximiser.
+In a neighbourhood of $\epsilon_r$ the optimum leaves the zero-resistance
+limit continuously. Just above $\epsilon_r$ it is unique and
+\begin{equation}
+ d_{\rm pk}\sim c_r(\epsilon-\epsilon_r),\qquad
+ 0.09528<c_r<0.09533 .
+\end{equation}
+The gain just above the return is quadratic,
+$w_{\rm pk}-w(0+,\epsilon)\sim
+\tfrac12 c_r g_{\rm end}'(\epsilon_r)(\epsilon-\epsilon_r)^2$,
+by integration of the linearised slope. The right-limit work at the transition is $0.53101$ to five decimals.
+Figure~\ref{fig:branches}($c$) resolves this small gain by plotting the
+slope. At $\epsilon=80$ the slope crosses zero at $d\simeq1.044$.
+The area under the positive part up to this crossing gives a gain
+of $4.73\times10^{-4}$, just $0.101\,\%$ of the right-limit work,
+after removing the factor $10^3$ on the ordinate.
+For example at $\epsilon=200$ the value $w(16,200)=0.210389$
+already exceeds $w(0+,200)=0.201358$. The returning optimum at
+$d\simeq16.6064$ gives $J\simeq-1.04896$, a strong inward impulse.
+
+The count in \eqref{eq:returns} follows from the spatial attenuation.
+On rescaling $y=\epsilon x$, the endpoint slope is a Laplace transform,
+up to a positive factor. Its density changes sign twice, limiting the
+number of zeros to two. The analogous density for the impulse changes
+sign once. Thus $J(0+,\epsilon)$ has only one zero,
+$\epsilon_J\simeq2.510816$, and at least one positive neutral resistance
+exists for $0<\epsilon<\epsilon_J$. Appendix~\ref{app:count} gives
+the sign arguments and appendix~\ref{app:return} excludes competing
+maxima near the return point. A negative slope alone cannot exclude
+a larger peak at finite resistance. Appendix~\ref{app:gap} bounds the
+work on 216 rectangles in scaled stiffness and resistance, with an
+analytic estimate for the remaining tail. Together these results give
+the global classification
+\begin{equation}
+ \boxed{\quad w(d,\epsilon)<w(0+,\epsilon)\ \text{for every }d>0
+ \quad\Longleftrightarrow\quad
+ \epsilon_c\le\epsilon\le\epsilon_r .\quad}
+ \label{eq:gap}
+\end{equation}
+Here $\epsilon>0$. Outside this interval the maximum strictly exceeds
+the right limit.
+
+\begin{figure}
+ \centering\includegraphics[width=\textwidth]{Fig5.pdf}
+ \caption{Resistance selection over the stiffness range for
+ \eqref{eq:pulse}. ($a$) Peak (solid) and neutral (dashed) resistances
+ divided by $1+\epsilon/5$ to show both scales. The filled circle
+ marks coincidence. Open circles bound the interval in which only
+ the right limit gives the supremum (dotted line). ($b$) Impulse at the selected
+ resistance or its right limit. Shading in ($a,b$) denotes negative
+ endpoint slope. ($c$) Work slope at fixed stiffness.
+ The dot marks the positive-to-negative crossing at $\epsilon=80$.
+ ($d$) Peak location on the high-stiffness branch. Squares maximise
+ the two terms of \eqref{eq:twoterm} and the dashed line gives the
+ limiting ratio. The curves are numerical, with certified endpoint
+ behaviour described in the text.\AIplot}
+ \label{fig:branches}
+\end{figure}
+
+Figure~\ref{fig:branches} shows the branches resolved by searching
+anew at each of 391 stiffnesses from zero to $10^6$. For $d>0$
+we evaluated $H(z)=b\ee^b E_1(b)$ with $b=-1/z$,
+$z=\epsilon/\Omega^2+\ii d/\Omega$ and $E_1$ the principal
+exponential integral. At the cut we took the limit from $\Im b>0$.
+We used \eqref{eq:harm} for both $J$ and $w_d$ and the large-$|b|$
+moment expansion through degree 20 in $1/b$ for $|b|>50$.
+We tested the endpoint and 73 then 145 logarithmically spaced
+resistances on $[10^{-6},128\max(1,\epsilon)]$. Both scans gave
+the same numbers of sign changes of $J$ and $w_d$. No secondary peak
+was detected. Numerical interpolation shows the neutral branch ending
+at $\epsilon_J$. Away from the proved results, these observations
+cannot rule out unresolved pairs of stationary points or tangencies.
+
+The frequency integration used dyadic panels below unity and unit
+panels above. On refining the detected roots we increased the Gaussian
+order from 10 to 12 and doubled the upper cut-off to 120, 280 or 900
+according as $\epsilon<10$, $10\le\epsilon<1000$ or $\epsilon\ge1000$.
+Changes in both resistance coordinates divided by $\max(1,d)$ were
+below $10^{-6}$. Independently, integrating \eqref{eq:spair} in
+$\ln x$ after evaluating the time integral agreed in $J$ and $w$
+to $10^{-7}$ at nine test points up to $\epsilon=10^6$.
+The spatial cross-checks are specified in \texttt{mechanism.py}.
+
+\subsection{Which modes reverse the slope?}
+
+The finite thresholds can be understood by resolving the slope,
+by natural frequency. Put $v=\omega_kT=\sqrt{y}$
+with $y=\epsilon x$. This frequency labels a fluid--spring mode and
+differs from the forcing frequency $\Omega$. With $L$ defined in
+\eqref{eq:endsign}, split the integral
+\begin{equation}
+ \epsilon^2 g_{\rm end}=
+ \int_0^\infty \ee^{-y/\epsilon}\,y L(\sqrt y)\dd y
+ = M_{\rm s}-M_{\rm m}+M_{\rm f} .
+ \label{eq:threebands}
+\end{equation}
+The three positive terms are the magnitudes of the integrals below,
+between and above the two zeros $v_1\simeq1.79829$ and
+$v_2\simeq3.94264$ in $v$. Weak extra damping reduces total work
+only in the middle band (figure~\ref{fig:band}$a$). There it can
+suppress the motion that loads the free wave. The slope accounts for
+both the extra heat during forcing and the change in the wave left
+behind.
+
+As stiffness increases, the slow modes necessarily lose weight
+relative to the middle band, and the fast modes gain weight.
+Indeed, $\partial_\epsilon\log M_i$ equals the mean of $y$ in band
+$i$ with its positive integrand as weight, divided by $\epsilon^2$.
+The three means are strictly ordered. At $\epsilon_c$ the slow modes
+supply $99.93\,\%$ of the positive slope contribution. At
+$\epsilon_r$ the fast modes supply $96.27\,\%$
+(figure~\ref{fig:band}$b$). These ratios measure the sensitivity of the work to damping. For these numerical estimates we
+integrated in $v$ to 180 on panels of width at most one. Below
+$v=6$ we used the autocorrelation form in \S\ref{app:count} to
+avoid removable poles. Raising the Gaussian order from 36 to 56
+changed the three integrals by less than $10^{-8}$ for the plotted
+stiffnesses.
+
+In fact only the fast contribution diverges as $\epsilon\to\infty$.
+From the explicit trace in \S\ref{app:count},
+\begin{equation}
+ y L(\sqrt y)=\frac{41-32\cos(\pi\sqrt y)}{y}+O(y^{-3/2}),
+ \qquad \epsilon^2 g_{\rm end}=41\log\epsilon+O(1).
+\end{equation}
+The oscillatory integral is uniformly bounded by Dirichlet's test
+after changing back to $v$. The coefficient $41$ is
+$\mathbb E\Omega^4=\int(q'')^2\dd\tau/\int q^2\dd\tau$.
+Thus the return can already be seen in the off-resonant part
+of the response to an infinitesimal resistance. To locate the
+maximum we must allow a finite change in resistance.
+
+\subsection{A broad band of horizontal length scales}
+
+The peak returns because two distinct routes to dissipation decay
+at different rates with stiffness. Weak damping selects free waves
+with $x_r=\Omega^2/\epsilon$. At large stiffness this resonance
+moves to small $x$, where the spatial weight of the source vanishes.
+Writing $\mathbb E$ for the positive-frequency average in
+\eqref{eq:pulseSpectrum}, we have
+\begin{equation}
+ w(0+,\epsilon)
+ =\frac{\pi}{\epsilon}\mathbb E[\Omega^3\ee^{-\Omega^2/\epsilon}]
+ \sim\frac{\pi\mathbb E\Omega^3}{\epsilon} .
+ \label{eq:resstrong}
+\end{equation}
+In contrast, choose $\lambda=d/\epsilon=D/(KT)>0$ fixed.
+For $\Omega$ of order unity and $\Omega^2/\epsilon\ll x\ll1$,
+$\ee^{-x}\simeq1$ and the fluid inertia term in the transfer denominator
+is small compared with the spring and damper terms. Each logarithmic
+interval in $x$ then contributes approximately the same amount,
+\begin{equation}
+ \epsilon\,\frac{\dd w}{\dd\log x}\simeq
+ \mathcal A(\lambda)=\mathbb E\frac{\lambda\Omega^4}
+                                      {1+\lambda^2\Omega^2}.
+ \label{eq:profile}
+\end{equation}
+This band occupies an increasing number of decades as the resonant
+scale recedes (figure~\ref{fig:band}$c$). The resonant region of fixed logarithmic width contributes only a bounded amount to the scaled integral. The optimum depends on the pulse
+spectrum through a balance of $D$ with $K/|\omega|$. It need not
+correspond to matching at any one prescribed frequency.
+
+\begin{figure}
+ \centering\includegraphics[width=\textwidth]{Fig6.pdf}
+ \caption{Selection of modes and timing of the heat.
+ ($a$) Signed integrand in \eqref{eq:threebands} before attenuation.
+ ($b$) Slow and fast contributions divided by the magnitude of the
+ middle contribution. Their sum equals one at the open circles.
+ ($c$) Scaled work per logarithmic wavenumber at $d=\lambda_*\epsilon$
+ for four stiffnesses. The horizontal dotted line is
+ $\mathcal A(\lambda_*)$. ($d$) Fraction dissipated after shut-off
+ at the computed positive optimum. The dashed asymptote follows from
+ \eqref{eq:poststrong}. Large stiffnesses illustrate convergence
+ within the incompressible model.\AIplot}
+ \label{fig:band}
+\end{figure}
+
+For \eqref{eq:pulse} the following expansion holds uniformly over the
+entire resistance axis, including the right limit,
+\begin{equation}
+ \boxed{\quad \epsilon w(\lambda\epsilon,\epsilon)=
+ \mathcal A(\lambda)\log\epsilon+\mathcal B(\lambda)
+ +O(\epsilon^{-1}\log^2\epsilon) .\quad}
+ \label{eq:twoterm}
+\end{equation}
+For $r=\lambda\Omega$, Euler's constant $\gamma_{\rm E}$ and
+$f_r=r/(1+r^2)$, the second term is
+\begin{equation}
+ \mathcal B(\lambda)=\mathbb E\left[\Omega^3\left\{
+ \frac{\pi-\arctan r}{1+r^2}+
+ f_r\left(\tfrac12\log(1+r^2)-\gamma_{\rm E}-2\log\Omega\right)
+ \right\}\right].
+ \label{eq:profileB}
+\end{equation}
+In particular $\mathcal B(0)=\pi\mathbb E\Omega^3$. The
+$O(1/\epsilon)$ contribution from weak damping is overtaken by
+the $O(\log\epsilon/\epsilon)$ work in the band. The total heat still
+tends to zero.
+
+Appendix~\ref{app:limit} proves \eqref{eq:twoterm} with two logarithmic
+derivatives and establishes that $\mathcal A$ has a single non-degenerate
+maximum. The positive global maximiser is therefore unique for all
+sufficiently large $\epsilon$, with
+\begin{align}
+ \frac{d_{\rm pk}}{\epsilon}
+ &=\lambda_*-\frac{\mathcal B'(\lambda_*)}
+ {\mathcal A''(\lambda_*)\log\epsilon}+O((\log\epsilon)^{-2}),
+ &\lambda_*&=0.3520177550\ldots,\notag\\
+ \frac{\epsilon w_{\rm pk}}{\log\epsilon}
+ &\longrightarrow\mathcal A(\lambda_*),
+ &\mathcal A(\lambda_*)&=6.4498662938\ldots .
+ \label{eq:highopt}
+\end{align}
+The correction to the ratio is approximately $-0.879/\log\epsilon$.
+Convergence is slow. At $\epsilon=200$ the computed ratio is only
+$0.08303$. At $10^4$ the two-term objective gives $0.22223$ against
+$0.22257$ from the frequency integral. The corresponding dimensional
+relaxation time $D_{\rm pk}/K$ approaches $0.35202T$.
+
+\subsection{When the heat is released}
+
+The two positive branches also differ in their memory of the source.
+At fixed $\lambda>0$ set $y=\epsilon x$. The decay rates in
+\eqref{eq:residual} have sum $\lambda y$ and product $y$. At large $y$
+they are $\lambda y-1/\lambda+O(y^{-1})$ and $1/\lambda+O(y^{-1})$.
+For fixed $\theta\ge0$, substitution gives
+$\xi_x=\Psi(1/\lambda)\ee^{-\theta/\lambda}/(\lambda y)+O(y^{-2})$
+and $v_x=O(y^{-1})$. On bounded $y$ the energy is bounded by the
+time-domain estimate in \S\ref{sec:window}. Thus
+\begin{equation}
+ \mathscr R_d(\theta)=
+ \frac{\Psi(1/\lambda)^2\ee^{-2\theta/\lambda}}{2\pi\lambda^2}
+ \frac{\log\epsilon}{\epsilon}+O(\epsilon^{-1}).
+ \label{eq:poststrong}
+\end{equation}
+The estimates are uniform on compact positive $\lambda$ intervals.
+Near $\epsilon_r$ on the returning branch essentially all heat is
+released after the pulse. Far along this branch the fraction falls to
+$\Psi(1/\lambda_*)^2/[2\pi\lambda_*^2\mathcal A(\lambda_*)]
+\simeq0.03463$ (figure~\ref{fig:band}$d$).
+At fixed $\Omega>0$ we have $j\to0$ there, so bounded convergence
+gives $J\to-1$. A nearly rigid impulse thus coexists with a resistance
+selected by a broad range of spatial scales.
+
+\subsection{What persists for other pulses and backing liquids}\label{sec:fixedpulse}
+
+A positive optimum at sufficiently high stiffness is much more general
+than the two transitions of figure~\ref{fig:branches}. Fix a non-zero
+flux history, $T$, $a\ge1$ and $\mu\ge0$ in the local spring model.
+Use $d,\epsilon$ as in \eqref{eq:pulse} and put
+$w_a=TW/(4h\IR)=dB$, which agrees with $w$ when $a=1$.
+In this subsection $\mathbb E$ denotes the average over the given
+spectrum of $\Omega=|\omega|T$. If $\mathbb E\Omega^3<\infty$, then
+\begin{align}
+ \epsilon w_a(0+,\epsilon)&\longrightarrow\pi\mathbb E\Omega^3,\notag\\
+ \sup_{\lambda\ge0}\left|
+ \frac{\epsilon w_a(\lambda\epsilon,\epsilon)}{\log\epsilon}
+ -\mathcal A(\lambda)\right|&\longrightarrow0,
+ \qquad \mathcal A(\lambda)=
+ \mathbb E\left[\Omega^3\frac{\lambda\Omega}{1+\lambda^2\Omega^2}\right].
+ \label{eq:generallimit}
+\end{align}
+Neither leading term depends on the added backing density or sheet mass.
+
+To prove this, set $b_\Omega=1-\mu\Omega^2/\epsilon$.
+On $b_\Omega\ge1/2$ substitute
+$x=\beta y$ with $\beta=a\Omega^2/(\epsilon b_\Omega)$.
+The contribution to $\epsilon w_a$ per unit spectral probability becomes
+$\Omega^3 I(\beta,r)/b_\Omega$, where
+$r=\lambda\Omega/b_\Omega$ and $I$ is the integral in
+\S\ref{app:limit}. At $r=0+$ it uses $I(\beta,0+)=\pi\ee^{-\beta}$.
+The kernel estimates there give, uniformly for $r\ge0$,
+\begin{equation}
+ I(\beta,r)=\frac{r}{1+r^2}\max(0,\log(1/\beta))+O(1).
+\end{equation}
+For each $\Omega>0$ the divided integrand therefore converges uniformly
+in $\lambda$, since $r/(1+r^2)$ has bounded logarithmic derivative
+with respect to scale. For $\epsilon\ge\ee$ it is bounded by
+$C\Omega^3[1+\max(0,-\log\Omega)]$, which is integrable.
+On $b_\Omega<1/2$ the undivided integrand of $\epsilon w_a$ is at most
+$\pi\epsilon\Omega/(a\ee)\le2\pi\mu\Omega^3/(a\ee)$ by
+\eqref{eq:harm} and the work trace bound. This set recedes to infinity.
+Taking the spectral mean of the pointwise error supremum now proves
+both limits.
+
+The profile is continuous, positive in the interior and vanishes at
+both ends. Thus for all sufficiently large stiffnesses some positive
+resistance beats the weak-damping limit. Decay at infinite damping
+ensures attainment, and every optimal ratio $D/(KT)$ approaches
+the set of maximisers of $\mathcal A$. Moreover,
+\begin{equation}
+ \lim_{\epsilon\to\infty}
+ \frac{\epsilon\sup_{d>0}w_a(d,\epsilon)}{\log\epsilon}
+ =\max_\lambda\mathcal A(\lambda)\le\tfrac12\mathbb E\Omega^3 .
+ \label{eq:stiffbound}
+\end{equation}
+The constant follows from $2r\le1+r^2$ and is sharp over histories
+whose spectra concentrate around one absolute frequency. Smooth long wave trains as in
+\S\ref{sec:wave} converge in the third moment as well, by rapid decay
+of the window transform. This is a bound on the leading coefficient
+for fixed histories. The required stiffness can depend on the history.
+
+In fact $J\to-1$ uniformly in $d$ even without the third moment.
+At each fixed frequency $\zeta\to\infty$. The Poisson extension
+of the bounded trace of $j$ tends to zero there uniformly in $t$.
+To see this, first make the trace small outside a compact interval,
+then use $\sup_{t>0}\Pi_t(s)=1/(2\pi|s|)$ on the interval translated
+by $-\zeta$. Dominated convergence completes the argument. At high
+stiffness the impulse can therefore become insensitive to resistance
+while the work still has a preferred range of resistances.
+
+As a check, take $(a,\mu)=(2,0.5)$ and $(3,2)$ and compare the pulse
+\eqref{eq:pulse} with a Gaussian volume increment proportional to
+$\exp(-\tau^2/2)$, whose frequency density is
+$4\Omega^2\exp(-\Omega^2)/\sqrt{\pi}$.
+At $\epsilon=10^8$ the numerically stationary ratios $d/\epsilon$
+are $0.2944$ and $0.2928$ for the first pulse, and $0.5279$ and
+$0.5254$ for the Gaussian. The respective leading profiles peak
+near $0.3520$ and $0.6232$. For both pulses and both parameter
+pairs we compared the exponential integral with direct quadrature
+in $\log x$ at the stationary points at $10^3$ and $10^8$.
+The absolute difference in $J$ and relative difference in $w_a$
+were below $10^{-6}$ (\texttt{extension.py}).
+
+\subsection{Effect of an asymmetric pulse}
+
+As a test of pulse dependence multiply the volume increment in
+\S\ref{sec:pulse} by $1+b_s\cos\tau$, $|b_s|<1$. It still has a single
+maximum, since the equation $4b_s\cos^2\tau+3\cos\tau-b_s=0$ has just
+one root for $\cos\tau\in(-1,1)$. The additional flux is
+$(2b_s/3)(\cos2\tau-\cos4\tau)$. Its opposite parity about $\pi/2$
+removes the power cross term at every frequency. Hence reversing the
+time asymmetry leaves both all-time observables unchanged. With
+$b_s=0.8$ we find the joint root $J=w_d=0$ at
+$(\epsilon,d)\simeq(1.88965,0.77046)$ and slope zeros at
+$\epsilon\simeq2.16708$ and $87.61040$. These are numerical roots.
+The count and global comparisons above refer to $b_s=0$.

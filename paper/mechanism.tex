@@ -1,0 +1,78 @@
+\subsection{Resolving the cancellation in scale and time}\label{sec:balances}
+
+Where does the work at neutrality come from? Return to
+\eqref{eq:pulse} with $a=1$ and $\mu=0$. The spectral densities of $J$
+and $w$ relative to the same probability measure $x\ee^{-x}\dd x\,\dd\nu$
+are
+\begin{equation}
+ 2\Re U-1=\frac{1-(\zeta^2+t^2)x^2}{(1-\zeta x)^2+t^2x^2},
+ \qquad d|U|^2=\frac{d}{(1-\zeta x)^2+t^2x^2}.
+ \label{eq:signsplit}
+\end{equation}
+At each frequency, long waves favour outward impulse and short waves
+inward impulse. The dividing wavenumber
+$x_0=\Omega^2/(\epsilon^2+d^2\Omega^2)^{1/2}$ lies below the
+undamped resonance $x_r=\Omega^2/\epsilon$ for $\epsilon,d>0$.
+The modes change the sign of their contribution to the impulse before
+reaching resonance as $x$ increases. Both sectors heat the plane.
+At the crossing the two signed integrals are $+0.58811$ and $-0.58811$,
+whereas the corresponding contributions to $w$ are $0.67156$ and
+$0.26672$ (figure~\ref{fig:balance}$a,b$). Cancellation therefore
+allows substantial motion on both sides of $x_0$. The numbers are
+computed by splitting at $x_0$ for each frequency. Increasing the
+frequency cut-off from 64 to 128 and the Gaussian order on each panel
+from 32 to 64 changed the four values by less than $10^{-6}$.
+
+\begin{figure}
+ \centering\includegraphics[width=\textwidth]{Fig4.pdf}
+ \caption{Impulse cancellation and dissipation for \eqref{eq:pulse}.
+ ($a,b$) Signed impulse and heat per unit $\ln x$ and $\Omega$ at
+ $(\epsilon_\times,d_{\rm n})$. Solid curves mark $x_0$ and dashed
+ curves $x_r$. Colour bars have separate scales. ($c$) Balance
+ \eqref{eq:var} along the neutral branch. The circle marks equal
+ contributions. ($d$) Cumulative heat at $\epsilon_\times$ over the
+ full response (circle at the maximum), during the forcing (square at
+ a local maximum) and after shut-off.\AIplot}
+ \label{fig:balance}
+\end{figure}
+
+The same response determines whether a change in resistance would
+increase the total heat. At neutrality $\avg{\Re U}=1/2$.
+Since $\Re U=(1-\zeta x)|U|^2$ and
+$\Re(U^2)=2(\Re U)^2-|U|^2$, \eqref{eq:obs} gives
+\begin{equation}
+ \boxed{\quad \left.\partial_d w\right|_{d=d_{\rm n}}
+ =2\,{\rm Var}(\Re U)-\avg{\zeta x|U|^2} .\quad}
+ \label{eq:var}
+\end{equation}
+The derivative varies only $d$. The variance is over both frequency
+and wavenumber. Even a monochromatic source samples a continuum of
+fluid added masses. For $\epsilon=0$ this spread forces a strictly
+positive slope. A single pair $(k,\omega)$ would have zero variance.
+The spring contributes the second term, in which
+$\zeta x=\omega_k^2/\omega^2$ weights the velocity response.
+This term measures a wavenumber-weighted displacement response over
+the whole event. It differs from the energy remaining at shut-off.
+The two terms in \eqref{eq:var} are both $0.81092$ at the crossing.
+The slope changes from $0.08197$ at $\epsilon=1$ to $-0.03019$ at
+$\epsilon=1.7$ (figure~\ref{fig:balance}$c$). Zero slope alone
+does not establish maximality. The global comparison is made in
+appendix~\ref{app:singlecoincidence}.
+
+In the time domain the impulse stops accumulating when $Q=0$.
+The dampers then collect the residual kinetic and spring energies.
+Write $w_{\rm after}=\mathscr R_d(0)$ and
+$w_{\rm during}=w-w_{\rm after}$. At the crossing
+\begin{align}
+ (w_{\rm during},w_{\rm after})&\simeq(0.727772,0.210511),\notag\\
+ \partial_d(w_{\rm during},w_{\rm after})&\simeq(+0.275244,-0.275244).
+ \label{eq:timemargin}
+\end{align}
+Increasing the resistance deposits more heat while the source moves
+and leaves less energy to dissipate later. Their rates of change cancel.
+Ending the measurement at $\tau=\pi$ selects a different local peak
+at $d\simeq1.80466$ and $J\simeq-0.43642$ (figure~\ref{fig:balance}$d$).
+For an independent check we integrated the oscillator and its derivative
+with respect to $d$, with the extra forcing $-xv_x$ in the dimensionless
+sensitivity equation. Increasing the Gauss--Laguerre order from 96 to
+144 changed the entries of \eqref{eq:timemargin} by less than $10^{-8}$.

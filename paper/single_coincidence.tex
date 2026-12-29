@@ -1,0 +1,105 @@
+\section{A single expansion and collapse at maximum work}\label{app:singlecoincidence}
+
+We prove coincidence for a closed pulse, with both the neutral resistance and the resistance of maximum work unique. Take $a=1$, $\mu=0$, $d=DT/(2\rho h)$, $\epsilon=KT^2/(2\rho h)$, and
+\begin{equation}
+ q(\tau)=\cos\tau-\cos3\tau\quad(0<\tau<\pi),\qquad
+ q=0\quad\hbox{elsewhere}.
+\end{equation}
+The flux has a continuous first derivative across its ends and its integral from onset is $4\sin^3\tau/3$ during the pulse. Its volume therefore increases once and decreases once. We use $w=dB$ and $J=2A-1$. For at least one stiffness in the interval
+\begin{equation}
+ 1.551333086<\epsilon<1.551333096
+\end{equation}
+the two resistances are equal. Their common value satisfies $0.715741<d<0.715743$, with $0.938283<w<0.938284$. We establish existence without assuming uniqueness in stiffness.
+
+\subsection{Reduction to scalar tests}
+
+Write $C$ for the autocorrelation of $q$ divided by $\int q^2\dd\tau$. At spatial variable $x$ the transfer in the Laplace variable $s_{\rm L}$ is $s_{\rm L}^2/(s_{\rm L}^2+d x s_{\rm L}+\epsilon x)$. Let $K_x$ denote the causal kernel of $s_{\rm L}/(s_{\rm L}^2+d x s_{\rm L}+\epsilon x)$. This is the velocity response to unit initial velocity at zero displacement. The modal velocity is $K_x*q'$. If $A_x,B_x$ denote the time spectral averages of the real part and squared modulus of the transfer, then
+\begin{equation}
+ A_x=-\int_0^\pi C'(z)K_x(z)\dd z,\qquad
+ d x B_x=-\int_0^\pi C''(z)K_x(z)\dd z .
+ \label{eq:scorr}
+\end{equation}
+The first identity follows by pairing the velocity with $q$. Pairing it with $q'$ gives the second, since stored energy decays fully for $d,x>0$. We integrate $A_x$ and $dB_x$ against $x\ee^{-x}\dd x$ to obtain $A,w$.
+
+For computation let $\alpha+\beta=d\,x$, $\alpha\beta=\epsilon x$. The spectral average of $\omega^2/(\omega^2+z^2)$, with $\omega$ here in units of $1/T$, is
+\begin{equation}
+ Y(z)=\frac12\left(\frac{1}{1+z^2}+\frac{9}{9+z^2}\right)
+ +\frac{z^3(1+\ee^{-\pi z})}{\pi}
+ \left(\frac{1}{1+z^2}-\frac{1}{9+z^2}\right)^2 .
+\end{equation}
+This follows by integrating $1-z\int_0^\pi C(t)\ee^{-zt}\dd t$ first at real $z>0$, then continuing into the right half-plane. Partial fractions give
+\begin{equation}
+ A_x=\frac{\alpha Y(\alpha)-\beta Y(\beta)}{\alpha-\beta},\qquad
+ B_x=\frac{\alpha^2 Y(\alpha)-\beta^2 Y(\beta)}{\alpha^2-\beta^2}.
+ \label{eq:spair}
+\end{equation}
+For the second formula the spectral denominator is $(\omega^2+\alpha^2)(\omega^2+\beta^2)$. Conjugate pairs give real quotients and repeated roots are removable by (\ref{eq:scorr}).
+
+The energy inequality gives $|K_x|\le1$. Derivatives of its Laplace transform give
+$\partial_d K_x=-x K_x*K_x$ and $\partial_\epsilon K_x=-x\,{\bf1}_{[0,\infty)}*K_x*K_x$.
+Since $\|q'\|_2^2/\|q\|_2^2=5$, we have $|C'|\le\sqrt5$, $|C''|\le5$. Integrating these estimates in (\ref{eq:scorr}) yields
+\begin{equation}
+ |w_d|\le5\pi^2/2<25,\quad |A_d|\le\sqrt5\pi^2<23,\quad
+ |w_\epsilon|\le5\pi^3/6<26,\quad |A_\epsilon|\le\sqrt5\pi^3/3<24.
+ \label{eq:slip}
+\end{equation}
+The factor of two from $\int_0^\infty x^2\ee^{-x}\dd x$ enters both bounds on $A$.
+
+In the variable $l=\log d$, each positive spectral contribution to $w$ is proportional to a translated hyperbolic secant, or to $\ee^{-l}$ at exact resonance. Its second and third derivatives in modulus are bounded by one and two times the contribution, respectively. For the third derivative use $|5v-6v^3|\le2$ for $|v|\le1$. The transfer $u=1/(b+\ii c d)$, where $b,c$ are real at each frequency and wavenumber, satisfies $|\partial_l^2 u|\le|u|$, since $|\ii c d u|\le1$ and $|2\ii c d u-1|=1$. Hence
+\begin{equation}
+ |w_{ll}|\le w,\qquad |w_{lll}|\le2w,\qquad
+ |A_{ll}|\le\sqrt{w/d}.
+ \label{eq:slog}
+\end{equation}
+Local domination follows from (\ref{eq:scorr}) and the pointwise logarithmic derivative bound on the work integrand.
+
+\subsection{Location and interchange of the two resistances}
+
+Put $\epsilon_0=1.551333091$, $\delta=5\times10^{-9}$, $I=[0.708,0.724]$, $I_0=[0.715741,0.715743]$.
+All bounds in this paragraph apply for $|\epsilon-\epsilon_0|\le\delta$. Tests at $\epsilon_0$ include the allowances $26\delta$ for $w$ and $24\delta$ for $A$ from (\ref{eq:slip}). On $[a_0,b_0]$, put $\Delta=(b_0-a_0)/a_0$. The maximum of $w$ is bounded by its larger endpoint value divided by $1-\Delta^2/8$ when the denominator is positive, by interpolation in $l$ and (\ref{eq:slog}). At both ends of $I_0$, $0.9382832<w<0.9382837$, with $A>1/2$ at the left end and $A<1/2$ at the right. At both ends of $I$, $w<0.94$, giving $w<1$ throughout $I$. The decrease of $A$ between these ends exceeds $0.005$. Since the logarithmic length is below $0.023$ and $|A_{ll}|<1.2$, $A_l<0$ throughout $I$.
+
+At $m=0.716$ and $r=1.01$ the verified second difference satisfies
+\begin{equation}
+ w(mr)+w(m/r)-2w(m)<-0.0000052 .
+\end{equation}
+As $\log r<0.01$, $w_{ll}<-0.052$ somewhere in $I$. Its variation there is below $2(0.023)$ by (\ref{eq:slog}), so $w$ is strictly concave in $l$ on $I$.
+
+We exclude other roots and competing peaks. At $d=1/1024$ we find $w+25/1024<0.92$ and $A-23/1024>1/2$, sufficient for the entire left tail by (\ref{eq:slip}). At $d\ge128$, splitting at $x=1/d$ and $x=1$, using $d\,x B_x\le5\pi$ and $B_x\le 5/(d x)^2$ from the spectral denominator, gives
+\begin{equation}
+ w\le [5\pi+5(\log d+\ee^{-1})]/d<0.33,\qquad |A|\le\sqrt{w/d}<1/2 .
+\end{equation}
+On the remainder outside $I$, 62 interpolation intervals give $w<0.938282$ and $A-1/2$ positive to the left and negative to the right. For each interval the endpoint errors for $A$ are augmented by $\Delta^2/(8\sqrt{a_0})$ using $w<1$ there. The intervals start at successive powers of two from $2^{-10}$ to $2^7$ with the ends of $I$ inserted. Bisect arithmetically whenever either test fails. Thus the neutral root belongs to $I_0$ and the unique peak to the interior of $I$.
+
+Lastly, let $r=1.00001$ and $Z(d)=w(dr)-w(d/r)$. Direct interval evaluations give
+\begin{equation}
+\begin{array}{cccc}
+\epsilon & d & A(d)-1/2 & Z(d)\\
+\epsilon_0-\delta&0.715741798&<-4\times10^{-10}&>10^{-14}\\
+\epsilon_0+\delta&0.715741790&>4\times10^{-10}&<-10^{-14}.
+\end{array}
+\end{equation}
+The difference between $Z(d)$ and $2(\log r)w_l(d)$ is bounded by $2(\log r)^3/3$. At the lower stiffness the test resistance lies above the neutral root and below the peak. Both inequalities reverse at the upper stiffness. Uniqueness on the compact interval and continuity imply continuous root and peak locations. They therefore coincide at an intermediate stiffness. Interpolating on $I_0$ gives the stated upper bound on the common work, and its lower bound follows from the endpoint values.
+
+The crossing persists for smooth closed pulses with just one reversal. Convolve $q$ with an even, non-negative, smooth mollifier of sufficiently small compact support, non-increasing in the absolute lag. Antisymmetry about $\pi/2$ preserves closure. Pairing each positive value with its opposite shows that no additional reversal is introduced. Convergence in $H^1$ on a common compact support gives uniform convergence of $C'$ and $C''$. In \eqref{eq:scorr} extend the lag interval to this common duration. The bound $|K_x|\le1$ gives uniform convergence of $A,w$ over the whole resistance axis. The identity $\partial_d^j K_x=(-x)^j j!\,K_x^{*(j+1)}$ and the exponential spatial weight also give convergence of the first two derivatives on $I$. The strict gaps, monotonicity, concavity and opposite endpoint orderings therefore persist. This statement allows a change in the crossing stiffness.
+
+\subsection{Integer enclosures}
+
+All scalar tests above are reproduced by \texttt{single\_coincidence.py}, using only integers and fractions. We give the truncation and interpolation controls explicitly because signs near the crossing depend on small differences. For $1/1024\le d\le128$, use 28-point Gauss--Legendre integration of $\ee^{-x}x A_x$ and $\ee^{-x}d\,x B_x$ on $[0,1/128]$ and $[2^j,2^{j+1}]$ for $-7\le j\le5$. The tail beyond 64 is below $8(65)\ee^{-64}$ for either integral by (\ref{eq:scorr}).
+
+To bound derivatives, continue $x$ to $\zeta$ in a complex disc about the real point $x$. The kernel is the first component of the solution starting at $(1,0)$ with matrix
+\begin{equation}
+ \begin{pmatrix}-d\zeta&-\sqrt{\epsilon\zeta}\\
+ \sqrt{\epsilon\zeta}&0\end{pmatrix}.
+\end{equation}
+That component is entire by the power series, since the off-diagonal factors occur in pairs. Its growth exponent is bounded above by the largest eigenvalue of the Hermitian part, hence by $\max(0,-d\Re\zeta)+|\Im\sqrt{\epsilon\zeta}|$. On $|\zeta-x|\le0.8x$, $x>0$,
+\begin{equation}
+ |\ee^{-\zeta}K_\zeta(z)|\le
+ \exp[-x/5+\pi\sqrt{0.4\epsilon x}]<3000\qquad(0\le z\le\pi),
+\end{equation}
+using $\epsilon<1.6$. On the first interval use radius $0.8/128$ instead. The exponent including the weight is at most $0.8/128+\pi(0.8+\sqrt{1.6(1.8)/128})$, again sufficient. By (\ref{eq:scorr}) either analytic integrand has modulus below $10^7$ on these discs, including the factor $|\zeta|\le1.8(64)$ for $A$. Cauchy's estimate for the 56th derivative and the Gauss remainder on each interval therefore bound the combined error by
+\begin{equation}
+ \frac{64(10^7)(5/4)^{56}}{57\binom{56}{28}^{2}}+8(65)\ee^{-64}<10^{-18}.
+\end{equation}
+This allowance is added at each evaluation of $A$ and $w$.
+
+The 28 Legendre roots are bracketed by exact polynomial sign changes at spacing $2^{-168}$. The weights follow from the derivative formula. Arithmetic uses outward rounding to multiples of $2^{-192}$. For $\pi$ use $16\arctan(1/5)-4\arctan(1/239)$ with 48 terms per alternating series and one-term errors. In (\ref{eq:spair}) the discriminant is separated from zero at every node. For $\ee^{-s}$ with $s>128$ use $[0,2^{-128}]$. Otherwise divide $s$ by 512 and use the degree-46 Taylor polynomial followed by nine squarings. For the complex phase divide by 128 and square seven times. The reduced arguments have modulus at most $1/2$, giving a remainder below $2/47!$ in either component. Each resulting integral interval has width below $10^{-19}$ before adding the quadrature allowance.

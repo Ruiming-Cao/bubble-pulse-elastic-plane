@@ -1,0 +1,162 @@
+\subsection{Dimensional scales and the measurement window}\label{sec:dimensions}
+
+Consider a prescribed volume increment with equivalent radius
+$R_\Delta=(3\Delta\mathcal V_{\max}/4\pi)^{1/3}=0.50\,\mathrm{mm}$.
+Choose $h=5\,\mathrm{mm}$, $T=100\,\mu\mathrm{s}$,
+$\rho=1000\,\mathrm{kg\,m^{-3}}$ and $c_l=1500\,\mathrm{m\,s^{-1}}$,
+with prescribed back pressure. These are illustrative inputs.
+The pulse lasts $\pi T=0.314\,\mathrm{ms}$ and
+$Q_0=\pi R_\Delta^3/T$. The radius $R_\Delta$ measures a volume change.
+An initial gas volume would increase the maximum radius used in the
+compactness test. For \eqref{eq:pulse} the dimensional conversion is
+\begin{equation}
+ K=10^9\epsilon\ \mathrm{Pa\,m^{-1}},\qquad
+ D=10^5d\ \mathrm{Pa\,s\,m^{-1}},\qquad
+ m=10\mu\ \mathrm{kg\,m^{-2}},\qquad
+ \ell=1/15 .
+ \label{eq:dimensional}
+\end{equation}
+In all four cases in table~\ref{tab:dimensions},
+$\IR=3.86\,\mathrm{nN\,s}$ and $4h\IR/T=0.771\,\mu\mathrm{J}$.
+
+\begin{table}[!htbp]
+ \centering
+ \small\setlength{\tabcolsep}{5pt}
+ 
+\begin{tabular}{lrrrrrrrr}
+ \toprule
+ Case & $K/10^9$ & $D/10^5$ & $m$ & $\mu$ & $J$ & $W$ & $f_{\rm post}$ & $\Delta s_{95}$\\
+ \midrule
+ Crossing & 1.5513 & 0.71574 & 0 & 0 & 0 & 0.723 & 0.224 & 0.190\\
+ Massive sheet & 1.5513 & 0.71574 & 1 & 0.1 & 0.0656 & 0.612 & 0.242 & 0.219\\
+ Retuned & 2.1622 & 0.53742 & 1 & 0.1 & 0 & 0.738 & 0.376 & 0.429\\
+ Weak damping & 1.7908 & 0.01000 & 0 & 0 & 0.5749 & 0.795 & 0.969 & 25.073\\
+ \bottomrule
+ \end{tabular}
+ \caption{Dimensional mapping of \eqref{eq:pulse} at $\ell=1/15$.
+ $K,D,m$ use the SI units in \eqref{eq:dimensional}.
+ Columns two and three give $\epsilon$ and $d$ numerically.
+ $W$ is in microjoules, $f_{\rm post}$ is the fraction dissipated after
+ shut-off and $\Delta s_{95}$ is the additional time in milliseconds
+ needed to collect $95\,\%$ of the total heat. All responses are for
+ the incompressible model and the entire plane. Parameters are rounded
+ after evaluating the integrals.}
+ \label{tab:dimensions}
+\end{table}
+
+Adding sheet mass at fixed stiffness and resistance shifts the impulse
+outwards by $0.0656$ (first two rows). For comparison, $\Omega_2=5$ gives
+$|J_c-J|\le1/90$ by \eqref{eq:sound}, so the sign in the second row
+survives the linear acoustic correction. The third row solves
+$J=\partial_d w=0$ numerically at $\mu=0.1$. The resulting point is
+a local maximum in resistance. The global certificate for the
+first row applies only at zero surface mass. For these calculations
+we use \eqref{eq:spair} with $x$ replaced by $y$ in the poles
+and multiply $A_x,B_x$ by $b,b^2$, respectively. The residual
+energy is given by \eqref{eq:residual}. Increasing the quadrature
+order from 240 to 480 per panel for the longest windows and halving
+the differentiation step twice changed the times by less than
+$10^{-5}\,\mathrm{ms}$.
+
+The final row illustrates how an apparent loss of energy can arise
+from the integration domain. At shut-off only $3.05\,\%$ of the heat
+has been produced. Near $x=1$ the undamped massless dispersion
+relation gives group speed $h\sqrt{\epsilon}/T\simeq67\,\mathrm{m\,s^{-1}}$.
+A packet at this wavenumber travels about $1.7\,\mathrm m$ during
+$\Delta s_{95}$. The group speed varies with wavenumber, so this distance alone cannot set the sensor radius. A finite plate
+can reflect waves before they decay, and a finite aperture can miss
+energy leaving its edge. The acoustic estimates for total heat do not
+bound these errors.
+
+The same time scale makes small parasitic losses important. As a
+simple test add a linear modal loss $D_\ell(k)$ to \eqref{eq:osc}.
+For a given mode only the fraction $D/[D+D_\ell(k)]$ of the total
+damping work is then deposited in the specified dampers. Liquid
+viscosity and solid losses need not reduce to this model. In particular
+the damping rate due to oscillatory shear depends on the velocity
+condition and on frequency. Extrapolation towards $D=0$ requires
+checking the competing loss rates against $D/M_k$, the recording
+time against $M_k/D$ and the amplitude against the small-slope
+assumption. These checks are independent of the acoustic travel time.
+
+\subsection{From a thin layer to a half-space}\label{sec:substrate}
+
+A dimensional value of $K$ is useful only with a constitutive model.
+An array of independent rods of thickness $H$, free to
+expand laterally, would give $K=E_s/H$ in quasistatic
+uniaxial loading. At $1\,\mathrm{mm}$ thickness the crossing in
+table~\ref{tab:dimensions} would require $E_s\simeq1.55\,\mathrm{MPa}$
+by this conversion alone. For scale, slow uniaxial tests on
+polydimethylsiloxane blends gave moduli from about $5\,\mathrm{kPa}$
+to $1.72\,\mathrm{MPa}$ \citep{Palchesko2012}. These measurements
+do not determine the dynamic normal stiffness or damping on the
+time scale of the bubble.
+
+For a homogeneous isotropic layer of thickness $H$ bonded to a rigid base with
+zero shear traction on the loaded face, write $G_s$ for the shear modulus and $\nu_s$ for Poisson's ratio.
+In the quasistatic thin-layer regime $kH\ll1$, the local approximation requires
+$(kH)^2\ll1-2\nu_s$, with
+\begin{equation}
+ K_{\rm loc}=\frac{2G_s(1-\nu_s)}{H(1-2\nu_s)} .
+\end{equation}
+At incompressibility the leading compliance instead scales as
+$H^3k^2/(3G_s)$ \citep{Chandler2020,Essink2021}. Thus even a
+thin coating can have a non-local response. For example, at $x=1$
+the $1\,\mathrm{mm}$ layer has $kH=0.1$ in the geometry above.
+For $\nu_s=0.495$, $(kH)^2$ and $1-2\nu_s$ are equal.
+
+When $kH\gg1$, the quasistatic shear-free half-space law is
+\begin{equation}
+ K(k)=S k,\qquad S=\frac{G_s}{1-\nu_s}
+   =\frac{E_s}{2(1-\nu_s^2)} .
+ \label{eq:half}
+\end{equation}
+This follows by transforming the normal displacement kernel
+proportional to $1/|\boldsymbol r|$, whose two-dimensional Fourier
+transform is $2\pi/k$ \citep{Bertin2022,Essink2021}.
+The solid replaces the backing liquid ($a=1$). A surface sheet
+and a separate local damper may supply $m$ and $D$.
+
+For the pure law \eqref{eq:half}, appendix~\ref{app:pure} yields
+a sharper pair of bounds than \eqref{eq:separate},
+\begin{equation}
+ \boxed{\quad 0<\mathcal E<\frac{\pi}{2\ee},\qquad
+ H_{s,-}<P<H_{s,+}.\quad}
+ \label{eq:puremain}
+\end{equation}
+Here $H_{s,-}\simeq-0.08125310$ and $H_{s,+}\simeq1.25569160$.
+The factor of two has a simple origin. At zero sheet mass and
+weak damping the resonant denominator is $1-(x/X)^2$ instead of
+$1-x/X$ for a local spring at the same root $X$. Its slope is
+twice as large, halving the residue. The proof shows that neither
+finite damping nor positive sheet mass can undo this reduction.
+
+More generally let $K(k)=C k^n$ with $C>0$, $n\ge0$ and $m=0$.
+At a single frequency with root $X$, the real part of the inviscid
+denominator is $1-(x/X)^{n+1}$. Taking the weak-damping residue gives
+\begin{equation}
+ \lim_{t\downarrow0}t\avx{|U|^2}=\frac{\pi X\ee^{-X}}{n+1}
+       =\frac{c_p}{2c_g}\pi X\ee^{-X},\qquad
+ \frac{c_g}{c_p}=\frac{n+1}{2}.
+\end{equation}
+Here $c_p=\omega_k/k$ and $c_g=\dd\omega_k/\dd k$ follow from
+$\omega_k^2=C k^{n+1}/\rho$. A faster group velocity at given
+phase velocity reduces the density of resonant modes. This residue
+alone gives no bound at finite damping for general $n$.
+
+Sharpness concerns the specified quasistatic law. For a real solid
+of density $\rho_s$ and shear-wave speed $c_s=\sqrt{G_s/\rho_s}$,
+neglecting solid inertia also requires $|\omega|/(k c_s)\ll1$.
+At the model resonance for $a=1$, $m=0$ this ratio becomes
+\begin{equation}
+ \frac{\omega_k}{kc_s}=
+ \sqrt{\frac{\rho_s}{(1-\nu_s)\rho}} .
+\end{equation}
+For $0\le\nu_s<1/2$ and $\rho_s\ge\rho$, the model phase speed
+at resonance is at least $c_s$, with equality only for $\nu_s=0$
+and $\rho_s=\rho$. Even long waves then require solid dynamics.
+The quasistatic condition at resonance requires $\rho_s\ll(1-\nu_s)\rho$.
+
+\subsection{Tension, bending and compression}
+
+For the combined displacement multiplier $K_0+Sk+T_s k^2+B_s k^4$ and non-negative coefficients, appendix~\ref{app:plate} proves that both separate bounds \eqref{eq:separate} persist. The increasing part of $K(k)$ steepens the resonant denominator at fixed root. The joint support \eqref{eq:joint} and the stationary comparison \eqref{eq:statmain} have been proved here only for local springs. The distinction is physical. A plate with compressive in-plane stress can retain positive stored energy at every wavenumber yet have zero group velocity at a finite wavenumber. Two resonances can then merge \citep{Barman2021}. In the example of appendix~\ref{app:plate}, $p$ and $|j|$ grow as $(\pi/\ee)t^{-1/2}$ at the selected frequency. A sequence of narrow spectra can exceed any proposed uniform bound in \eqref{eq:separate}. Bound \eqref{eq:supnorm} explains why this construction requires care with the temporal bandwidth.

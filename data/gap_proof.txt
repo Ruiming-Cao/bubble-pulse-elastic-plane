@@ -1,0 +1,21 @@
+First-strip derivative orders: [2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2]
+Certified p panel 0 1/16
+Certified p panel 1/16 1/8
+Certified p panel 1/8 1/4
+Certified p panel 1/4 1/2
+Certified p panel 1/2 1
+Certified p panel 1 2
+Certified p panel 2 4
+Certified p panel 4 8
+Certified p panel 8 16
+Certified p panel 16 32
+Certified p panel 32 64
+Certified p panel 64 128
+Certified p panel 128 256
+Certified p panel 256 512
+Certified p panel 512 1024
+Certified p panel 1024 2048
+Certified p panel 2048 4096
+Certified p panel 4096 8192
+No interior winner between transitions.
+Rectangles: 216 spatial nodes: 1316

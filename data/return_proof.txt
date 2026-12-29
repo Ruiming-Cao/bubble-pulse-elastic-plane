@@ -1,0 +1,5 @@
+Endpoint signs -,+. Return in (69.505008632785,69.505008632805).
+Slope of returning branch in (.09528,.09533).
+Strict concavity through d=1/8. Endpoint work in (.53100985,.53100986).
+All ten dyadic panels excluded. The large-d bound covers d>=128.
+Spatial integrals: 121

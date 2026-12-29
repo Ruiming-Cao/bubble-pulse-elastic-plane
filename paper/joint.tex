@@ -1,0 +1,97 @@
+\section{Work at a prescribed impulse}\label{sec:joint}
+
+\subsection{The sharp neutral bound}
+
+The spatial wavenumber $u=1$ maximising the work trace gives $h_0(1)<0$. Neutrality requires $P=a/2\ge1/2$. This mismatch suggests a strict reduction of the work bound. An unweighted supporting line in the $(j,p)$ plane alone cannot establish such a reduction for broadband pulses, since the two averages in \eqref{eq:weights} use different measures.
+
+Let $u_0$ solve $h_0(u_0)=1/2$ with $1<u_0<2$. It is unique there by the extrema established above. For the entire range
+\begin{equation}
+ u_0\le u_c\le2,\qquad P_c=h_0(u_c),\qquad
+ p_c=\pi u_c\ee^{-u_c},\qquad q_c=1/u_c,
+ \label{eq:contact}
+\end{equation}
+we have the sharp implication
+\begin{equation}
+ \boxed{\qquad P\ge P_c\quad\Longrightarrow\quad \mathcal E<p_c .\qquad}
+ \label{eq:joint}
+\end{equation}
+In particular, for every $a\ge1$ and $J\ge0$,
+\begin{equation}
+ W<\frac{4h\IR\bar\omega}{a}\,p_0,\qquad
+ u_0=1.8227495091\ldots,\qquad
+ p_0=\pi u_0\ee^{-u_0}=0.9252664370\ldots .
+ \label{eq:neutralcap}
+\end{equation}
+The constant $p_0$ is sharp at $a=1$, $J=0$. For $1\le a\le2h_0(2)\simeq1.36386$ the sharper constant at neutrality is obtained with $P_c=a/2$. At higher backing densities $p_c$ at $u_c=2$ remains valid whenever $J\ge0$, without a claim of optimality. These are bounds on $\mathcal E$. Equation~\eqref{eq:cross} rules out any uniform bound smaller than one for $R_{\rm n}$.
+
+\begin{figure}
+ \centering\includegraphics[width=\textwidth]{Fig7.pdf}
+ \caption{(a) Boundary traces of impulse, work and slope for positive resonant wavenumber $u$. The two marks are at $u_0$. (b) Single-frequency pairs $(j,p)$ as $u=1/\zeta$ varies over positive values at fixed $t$. The oblique dotted line supports the real boundary trace at $(1/2,p_0)$. Extension to a pulse requires the additional frequency factor in \eqref{eq:freqsupport}.\AIplot}
+ \label{fig:support}
+\end{figure}
+
+\subsection{Proof with unequal spectral weights}
+
+Set
+\begin{equation}
+ \Lambda=\frac{p_c(1-1/u_c)}{h_0'(u_c)},\quad
+ C=p_c+\Lambda P_c,\quad
+ \omega_c=\sqrt{\frac{\kappa}{\mu+a q_c}},\quad
+ \alpha=\frac{\omega_c}{|\omega|}
+ =\sqrt{\frac{\zeta+\mu/a}{q_c+\mu/a}} .
+\end{equation}
+We prove at each frequency that
+\begin{equation}
+ p+\Lambda\alpha(j-P_c)<p_c .
+ \label{eq:freqsupport}
+\end{equation}
+Multiplying by $|\omega|$ and averaging gives the stronger inequality
+$\mathcal W+\Lambda\omega_c(P-P_c)<p_c\bar\omega$. This proves \eqref{eq:joint} and also covers $\kappa=0$.
+
+First $p+\Lambda j<C$ throughout the upper half-plane. On the positive real boundary, differentiating the signed distance with a positive multiplier yields
+\begin{equation}
+ \frac{\dd}{\dd u}\left\{\frac{\ee^u}{u^2}
+ [\pi u\ee^{-u}+\Lambda h_0(u)-C]\right\}
+ =\frac{\ee^u}{u^3}[2C-(C-\Lambda)u-\pi u\ee^{-u}].
+ \label{eq:tan}
+\end{equation}
+Here $1/2\le q_c<0.549$, $0.85<p_c<0.926$ and $h_0'(u_c)\ge1$. Hence $0<\Lambda<0.463$ and $C-\Lambda>0.618>\pi\ee^{-2}$. The bracket decreases strictly and vanishes at $u_c$ by tangency. The expression differentiated has maximum zero. On the non-positive boundary $p_b=0$ and $j\le1$, leaving a margin at least $C-\Lambda$. Poisson averaging proves the assertion (figure~\ref{fig:support}).
+
+Suppose $\zeta\le q_c$. Then $\alpha\le1$ and the assertion just proved suffices when $j\ge P_c$. For $j<P_c$ we need $p\le p_c$ in this quadrant. On the real boundary to the left of $q_c$, $f$ is non-decreasing. On the vertical line at $q_c$ pair the two sides of the Poisson integral. For $0<y<0.2$, $f(q_c+y)+f(q_c-y)<2 f(q_c)$ by strict concavity on $(0.3,0.749)$, since
+\begin{equation}
+ f''(q)=\ee^{-1/q}(1-4q+2q^2)/q^5 \qquad (q>0).
+\end{equation}
+For $y\ge0.2$ the sum is at most $1/\ee+f(0.349)<0.532<2 f(0.5)$. Thus $p<p_c$ on the vertical line at positive $t$. The maximum principle gives the same inequality throughout the region, since $p$ vanishes at infinity.
+
+Now suppose $\zeta>q_c$. Only $j>P_c$ needs attention. The Cauchy density $f(y)/y$ has integral one, so $|j|\le1/(2t)$ and $t<1$. Let
+\begin{equation}
+ n=\pi^{-1}\arctan(t/\zeta)
+\end{equation}
+be the Poisson probability of the negative real axis. From the margin on that axis,
+$C-p-\Lambda j\ge(C-\Lambda)n$. Also $h_0\le1.8$ and $h_0(u)\le0$ for $0<u\le4/3$, by the extrema and $h_0(4/3)<0$. For $\zeta\ge2$ we would have
+\begin{equation}
+ j\le n+\frac{1.8(0.75)t}{\pi\zeta(\zeta-0.75)}<1/2 ,
+\end{equation}
+using $\int_0^b(\zeta-y)^{-2}\dd y=b/[\zeta(\zeta-b)]$. Hence $q_c<\zeta<2$. Since $h_0(1/y)\le P_c$ for $y\ge q_c$, the same integration yields
+\begin{equation}
+ j-P_c\le\tfrac12 n+\frac{1.3\,t q_c}{\pi\zeta(\zeta-q_c)} .
+\end{equation}
+Put $b=\sqrt{\zeta/q_c}$ and $v=t/\zeta$. We have $\alpha\le b\le2$ and $v/\arctan v<1.82$ for $0<v<2$. It follows that
+\begin{equation}
+ \Lambda(\alpha-1)(j-P_c)
+ \le \Lambda n\left[\frac{b-1}{2}+\frac{1.3(1.82)}{b+1}\right]
+ <0.598\,n<(C-\Lambda)n .
+\end{equation}
+For the middle estimate maximise the convex bracket at the endpoints $1,2$. This proves \eqref{eq:freqsupport}. Rational enclosures of the scalar tests are included in \texttt{harmonic.py}, with the series described in appendix~\ref{app:station}.
+
+Finally, the construction following \eqref{eq:separate} can impose $P=P_c$ exactly at positive damping. With $K>0$ fixed, bracket $u_c$ by two nearby resonant wavenumbers. The trace $h_0$ is strictly increasing there. At sufficiently small damping and then sufficiently large window length the two pulses still bracket $P_c$. Vary the carrier continuously between them. Convergence of the narrow-band averages is uniform on this compact frequency interval at fixed damping, by rapid decay of the transformed window. Shrinking the bracket while taking these limits gives $\mathcal E\to p_c$ at the exact prescribed impulse. In particular the sharp neutral bound is a fixed fraction of the unrestricted one, with $p_0/(\pi/\ee)\simeq0.801$.
+
+\subsection{Impulse at stationary work}
+
+The slope and impulse in \eqref{eq:weights} do use the same frequency measure. Their admissible pairs are therefore constrained by supporting lines to $(h_0,g_0)$. Appendix~\ref{app:station} gives for $K>0$ and any $\ds$
+\begin{equation}
+ C_-<\tfrac12a[1+J(\ds)]< C_+,\qquad
+ C_-\simeq-0.26639433,\qquad C_+\simeq1.48408080 .
+ \label{eq:statmain}
+\end{equation}
+For $a=1$ this gives a range with endpoints approximately $-1.53279$ and $1.96816$. Reflected velocities can be enhanced by energy returned from the supports, so the rigid and pressure-release reference values need not enclose the impulse. Both limits in \eqref{eq:statmain} are sharp over stationary points. A two-band construction approaches the lower endpoint at global maxima. The upper endpoint can be approached at minima and is separated from all local maxima. Finding the sharp upper endpoint for maxima alone remains open.
